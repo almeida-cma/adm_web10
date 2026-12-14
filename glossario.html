@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📖 Glossário didático • Tema 10 — Marketing Digital para DS</title>
+<style>
+:root{
+  --bg:#0b1220; --surface:#151f36; --surface-2:#1c2a44;
+  --primary:#3b82f6; --primary-dark:#1e40af; --accent:#f59e0b;
+  --blue:#38bdf8; --teal:#14b8a6; --pink:#ec4899; --ok:#10b981; --no:#ef4444; --purple:#8b5cf6;
+  --text:#f8fafc; --text-muted:#cbd5e1; --border:#2a3854;
+  --radius:16px; --trans:all .2s ease;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:radial-gradient(circle at 10% 12%,#0c1a3d 0%,var(--bg) 65%);
+  color:var(--text);min-height:100vh;line-height:1.6;padding:20px 14px 80px;}
+.container{max-width:920px;margin:0 auto;}
+.header{background:linear-gradient(135deg,#1e3a8a 0%,#4c1d95 60%,#0d9488 100%);
+  border-radius:var(--radius);padding:26px 20px;text-align:center;
+  box-shadow:0 12px 35px rgba(0,0,0,.4);margin-bottom:16px;}
+.header h1{font-size:clamp(1.25rem,3.4vw,1.65rem);font-weight:900;letter-spacing:-.5px;color:#fff;margin-bottom:6px;}
+.header h1 span{color:#fef08a;}
+.header p{color:#dbeafe;font-size:.88rem;max-width:680px;margin:0 auto;}
+.header .aviso{margin-top:10px;font-size:.74rem;color:#fef08a;opacity:.9;}
+.busca-wrap{position:sticky;top:10px;z-index:20;margin-bottom:14px;
+  background:rgba(15,23,42,.95);backdrop-filter:blur(6px);
+  border:1px solid var(--border);border-radius:14px;padding:10px 12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);}
+.busca-wrap input{width:100%;padding:10px 14px;border:1px solid var(--border);
+  border-radius:10px;background:#0b1220;color:#fff;font-family:inherit;font-size:.94rem;outline:none;}
+.busca-wrap input:focus{border-color:var(--primary);box-shadow:0 0 10px rgba(59,130,246,.3);}
+.busca-meta{font-size:.72rem;color:var(--text-muted);margin-top:6px;padding-left:4px;}
+.busca-meta strong{color:#fbbf24;}
+.letra-titulo{font-size:1.2rem;font-weight:900;color:#fef08a;margin:22px 0 8px;
+  border-bottom:2px solid var(--border);padding-bottom:4px;letter-spacing:.5px;}
+.verbete{background:var(--surface);border:2px solid var(--border);border-radius:14px;
+  padding:16px 18px;margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.25);}
+.verbete h3{font-size:1.05rem;color:#fff;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.verbete h3 .sigla{background:var(--primary-dark);color:#fff;padding:2px 10px;border-radius:8px;
+  font-size:.7rem;font-weight:900;letter-spacing:.5px;}
+.verbete .secao{display:grid;grid-template-columns:120px 1fr;gap:10px;
+  padding:5px 0;border-top:1px dashed var(--border);font-size:.88rem;color:var(--text-muted);}
+.verbete .secao:first-of-type{border-top:none;padding-top:0;}
+.verbete .secao .rotulo{font-size:.68rem;font-weight:900;text-transform:uppercase;
+  letter-spacing:.4px;color:var(--blue);}
+.verbete .secao.formula .rotulo{color:#fbbf24;}
+.verbete .secao.exemplo .rotulo{color:#a7f3d0;}
+.verbete .secao.frase .rotulo{color:#f0abfc;}
+.verbete .secao code{background:#0b1220;color:#7dd3fc;padding:2px 8px;border-radius:6px;
+  font-family:'Courier New',monospace;font-size:.84em;font-weight:700;border:1px solid var(--border);}
+.verbete .exemplo p{color:#dbeafe;line-height:1.6;}
+.verbete .exemplo .linha-conta{display:block;background:#000;border-radius:8px;
+  padding:8px 12px;font-family:'Courier New',monospace;font-size:.84rem;
+  color:#fbbf24;white-space:pre-wrap;margin:6px 0;line-height:1.6;}
+.verbete .frase p{font-style:italic;color:#f5d0fe;font-weight:700;}
+.verbete .fonte{margin-top:8px;font-size:.72rem;color:#94a3b8;font-style:italic;}
+.verbete .fonte strong{color:#fbbf24;font-weight:800;}
+.sem-resultado{background:var(--surface);border:2px dashed var(--border);border-radius:14px;
+  padding:20px;text-align:center;color:var(--text-muted);font-size:.9rem;}
+.footer-card{background:var(--surface);border-radius:var(--radius);padding:20px;
+  margin-top:20px;text-align:center;border:2px solid var(--border);}
+.footer-card h4{font-size:.92rem;color:#fff;margin-bottom:8px;}
+.footer-card p{font-size:.82rem;color:var(--text-muted);margin-bottom:12px;}
+.footer-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.footer-card a{display:inline-flex;align-items:center;gap:8px;background:#0f182c;
+  border:1px solid var(--primary);padding:10px 18px;border-radius:10px;
+  color:var(--text);text-decoration:none;font-size:.84rem;font-weight:700;transition:var(--trans);}
+.footer-card a:hover{background:#0c1a3d;border-color:#3b82f6;}
+.footer-card a.sec{border-color:var(--ok);}
+.footer-card a.sec:hover{background:#0d1e1b;border-color:#34d399;}
+.footer-card a.ter{border-color:var(--teal);color:#cffafe;}
+.footer-card a.ter:hover{background:#0d1e1b;border-color:#5eead4;}
+@media (max-width:560px){
+  .verbete .secao{grid-template-columns:1fr;gap:2px;}
+  .verbete .secao .rotulo{margin-top:4px;}
+  .verbete{padding:14px;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>📖 Glossário didático <span>• Tema 10</span></h1>
+    <p>20 termos explicados a fundo — o que é, para que serve, fórmula, exemplo aberto e frase para guardar. Digite um termo na busca para filtrar.</p>
+    <div class="aviso">Use os exemplos com os mesmos números do <strong>protótipo de campanha</strong> para conferir na calculadora.</div>
+  </header>
+
+  <div class="busca-wrap">
+    <input id="busca" type="search" placeholder="🔎 Buscar termo (ex: CPL, funil, conversão...)" autocomplete="off">
+    <div class="busca-meta" id="buscaMeta"></div>
+  </div>
+
+  <main id="glossario"></main>
+
+  <div class="footer-card">
+    <h4>🚀 Próximo passo</h4>
+    <p>Você já entendeu os termos. Agora veja as contas abertas no protótipo ou volte para o portal.</p>
+    <div class="footer-acoes">
+      <a href="prototipo-campanha.html" target="_blank" class="ter">🧪 Abrir Protótipo de Campanha</a>
+      <a href="index.html" target="_blank" class="sec">🏠 Voltar ao portal</a>
+      <a href="tema10-ds.html" target="_blank">📚 Guia Rápido (Tema 10)</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* Base exemplar (mesmos números do protótipo) — usada nas contas dos exemplos:
+   impressões = 10.000 | cliques = 300 | investimento = R$ 600
+   leads = 5 | metas: 4 leads, 1,5% conversão, R$ 130 CPL */
+var ENTRADAS = [
+  {
+    termo: "Alcance", sigla:"",
+    oque:"Número de <strong>pessoas distintas</strong> que viram o conteúdo. Não é o mesmo que impressões (que contam cada exibição). Se você foi impactado 3 vezes pelo mesmo post, isso é 3 impressões e 1 alcance.",
+    serve:"Mede o tamanho real da audiência. Serve para saber se a campanha chegou a mais gente nova ou só repetiu a mesma bolha.",
+    formula:"<code>Alcance = pessoas únicas que visualizaram</code>",
+    exemplo:'Se o post apareceu 10.000 vezes para 8.500 pessoas diferentes:<span class="linha-conta">Impressões:    10.000\nAlcance:        8.500\nFrequência:   10.000 ÷ 8.500 = 1,17 exibições por pessoa</span>Frequência 1,17 significa que cada pessoa viu o post 1,17 vez — quase sempre 1 vez.',
+    frase:"Impressão é 'quantas vezes'; alcance é 'quantas pessoas'.",
+    fonte:"Apostila Tema 10, seção de métricas (visualizações, engajamento)."
+  },
+  {
+    termo: "CPA", sigla:"Custo por Aquisição",
+    oque:"Quanto custou, em média, <strong>cada conversão</strong>. Conversão em sentido amplo: cadastro, inscrição, compra, download — a ação desejada.",
+    serve:"Mede o custo de uma ação concluída. É o número que interessa ao dono do dinheiro: quanto ele paga por cada cliente ou inscrito que entra.",
+    formula:"<code>CPA = investimento ÷ conversões</code>",
+    exemplo:'No mesmo cenário do protótipo (R$ 600 investidos, 5 leads):<span class="linha-conta">R$ 600 ÷ 5 leads = R$ 120 por lead</span>Por isso o CPL (Custo por Lead) é uma forma específica de CPA: quando a conversão é um lead, o CPA passa a se chamar CPL.',
+    frase:"CPA é o preço unitário da ação que a campanha queria.",
+    fonte:"Apostila Tema 10 — mensuração precisa dos resultados."
+  },
+  {
+    termo: "CPC", sigla:"Custo por Clique",
+    oque:"Quanto custou cada clique no anúncio. É a forma mais comum de cobrança em plataformas de anúncio (Google Ads, Meta Ads).",
+    serve:"Mede se o criativo está fazendo o público clicar por um preço aceitável. Serve para comparar variações de anúncio: o criativo que rende mais cliques por real é o vencedor do teste.",
+    formula:"<code>CPC = investimento ÷ cliques</code>",
+    exemplo:'Com R$ 600 investidos e 300 cliques:<span class="linha-conta">R$ 600 ÷ 300 cliques = R$ 2,00 por clique</span>Se o mesmo anúncio, num teste A/B, sai por R$ 2,80 o clique, o vencedor ainda é o primeiro — a menos que o segundo traga mais conversões, aí a conta muda.',
+    frase:"CPC mede o preço do clique; quem paga decide se vale pelo que vem depois.",
+    fonte:"Apostila Tema 10 — publicidade online (mensuração)."
+  },
+  {
+    termo: "CPL", sigla:"Custo por Lead",
+    oque:"É um <strong>CPA específico</strong>: quanto custa cada lead (pessoa que preencheu o formulário ou manifestou interesse).",
+    serve:"Medir o preço de entrada de interessados na base. É a métrica-chave em campanhas de captação (curso, eBook, lista VIP).",
+    formula:"<code>CPL = investimento ÷ leads</code>",
+    exemplo:'Com R$ 600 investidos e 5 leads cadastrados:<span class="linha-conta">R$ 600 ÷ 5 leads = R$ 120 por lead</span>Se a meta combinada era pagar no máximo R$ 130 por lead (meta combinada no protótipo), o CPL de R$ 120 está dentro da meta — a campanha atendeu ao combinado. Troque os leads por 3 e o CPL vai para R$ 200, fora da meta.',
+    frase:"CPL é o preço de uma porta que se abre; ainda é preciso atravessá-la.",
+    fonte:"Apostila Tema 10 — mensuração; ver glossário CPL no protótipo."
+  },
+  {
+    termo: "CPM", sigla:"Custo por Mil Impressões",
+    oque:"Quanto custa exibir o anúncio 1.000 vezes. É a forma clássica de comprar <strong>mídia</strong> — mais usada em campanhas de marca do que em campanhas de captação.",
+    serve:"Mede o custo de 'aparecer'. Quando o objetivo é presença de marca (não conversão direta), CPM é a métrica natural.",
+    formula:"<code>CPM = (investimento ÷ impressões) × 1.000</code>",
+    exemplo:'Com R$ 600 e 10.000 impressões:<span class="linha-conta">(R$ 600 ÷ 10.000) × 1.000\n= R$ 0,06 × 1.000\n= R$ 60,00 por mil impressões</span>Saber CPM é útil sobretudo para decidir se o canal está caro antes de olhar conversão.',
+    frase:"CPM mede o preço da vitrine; não diz quantos entraram na loja.",
+    fonte:"Apostila Tema 10 — publicidade online (impressão)."
+  },
+  {
+    termo: "CTA", sigla:"Call to Action (Chamada para Ação)",
+    oque:"É o texto ou botão que diz para o visitante <strong>a próxima ação</strong>. Ex: 'Quero saber mais', 'Baixar o material', 'Comprar agora'.",
+    serve:"Transforma visita em ação. Sem CTA, o visitante sabe o que você oferece mas não sabe o que fazer. É decisão de arquitetura de interface, não enfeite.",
+    formula:"<code>CTA eficaz = verbo de ação + clareza + um único destino</code>",
+    exemplo:'O botão laranja do protótipo tem CTA único: ' + '"' + 'Quero saber mais sobre a próxima turma' + '"' + '. Clicar leva ao formulário da aba 2. Repare que não há dois caminhos competindo: um CTA, um destino. Isso importa: se houver ' + '"' + 'compre pelo WhatsApp' + '"' + ' ao lado, o visitante hesita e o clique cai.',
+    frase:"Um CTA, uma ação — como uma placa virada para um único endereço.",
+    fonte:"Apostila Tema 10 — interatividade e engajamento."
+  },
+  {
+    termo: "Cliques", sigla:"",
+    oque:"O número de vezes que alguém apertou no anúncio ou no link. Clique é a <strong>ação de saída</strong> — indica que o criativo convenceu o suficiente para levar a pessoa ao próximo passo.",
+    serve:"É a base de métricas como CTR e CPC. Serve para saber se o criativo chama atenção.",
+    formula:"<code>Cliques = contagem de cliques no anúncio (evento)</code>",
+    exemplo:'No protótipo, 10.000 impressões geraram 300 cliques.<span class="linha-conta">Cliques: 300\nImpressões: 10.000\nCTR: (300 ÷ 10.000) × 100 = 3%</span>Numa campanha real, o clique é registrado no servidor como um evento — a contagem, aqui, existe só para simular esse sistema.',
+    frase:"Clique é o que acontece entre ver e agir.",
+    fonte:"Apostila Tema 10 — interação instantânea."
+  },
+  {
+    termo: "Conversão", sigla:"",
+    oque:"Uma ação concluída que interessa a quem montou a campanha. Em curso técnico, é o lead; em loja online, é a compra. O que conta como conversão é decisão de negócio, não do software.",
+    serve:"É o objetivo final da campanha. Sem definir o que conta como conversão antes de gastar, qualquer número parece sucesso.",
+    formula:"<code>Taxa de conversão = (conversões ÷ cliques) × 100</code>",
+    exemplo:'5 leads vindos de 300 cliques:<span class="linha-conta">5 ÷ 300 × 100\n= 1,67%</span>Isso quer dizer que, a cada 100 cliques, 1,67 viraram lead. A meta do protótipo é 1,5% — por isso a campanha é considerada dentro da meta de conversão.',
+    frase:"Conversão é o que o dono da campanha chamou de sucesso antes de começar.",
+    fonte:"Apostila Tema 10 — mensuração precisa dos resultados."
+  },
+  {
+    termo: "CTR", sigla:"Click-Through Rate (Taxa de Cliques)",
+    oque:"A porcentagem de pessoas que clicaram depois de ver o anúncio. É uma <strong>taxa</strong> — um número entre 0% e 100% —, não a contagem bruta de cliques.",
+    serve:"Mede a atratividade do criativo. Um CTR baixo indica que o anúncio não chamou atenção; um CTR alto indica que o criativo conversou com o público.",
+    formula:"<code>CTR = (cliques ÷ impressões) × 100</code>",
+    exemplo:'10.000 impressões geraram 300 cliques:<span class="linha-conta">300 ÷ 10.000 × 100\n= 0,03 × 100\n= 3,00%</span>Isso quer dizer que, a cada 100 pessoas que viram o anúncio, 3 clicaram. Em campanhas reais de display, 3% é um CTR acima da média; em busca paga, é um CTR comum.',
+    frase:"CTR mede o 'uau' do criativo — se o público clicou por causa dele.",
+    fonte:"Apostila Tema 10 — publicidade online e taxa de cliques."
+  },
+  {
+    termo: "Engajamento", sigla:"",
+    oque:"O conjunto de interações: curtidas, comentários, compartilhamentos, salvamentos. É diferente de alcance — alcance é quantos viram; engajamento é quantos se manifestaram.",
+    serve:"Indica se o conteúdo gerou reação. Alto engajamento com baixo alcance é sinal de que o criativo conversa com uma bolha; baixo engajamento com alto alcance é sinal de que o criativo tem 'público frio'.",
+    formula:"<code>Taxa de engajamento = (interações ÷ alcance) × 100</code>",
+    exemplo:'900 interações em 10.000 impressões:<span class="linha-conta">900 ÷ 10.000 × 100 = 9%</span>Isso quer dizer que, a cada 100 exibições, 9 geraram alguma interação. Em redes sociais, taxas entre 3% e 9% são consideradas boas — depende muito da plataforma e do formato.',
+    frase:"Engajamento mede reação, não alcance — duas métricas que não se substituem.",
+    fonte:"Apostila Tema 10 — engajamento do público."
+  },
+  {
+    termo: "Funil de vendas", sigla:"",
+    oque:"A sequência de etapas que alguém percorre de <strong>visitante a cliente</strong>: viu o anúncio → clicou → visitou a página → virou lead → fechou. Em cada etapa há uma perda natural.",
+    serve:"Mostrar em qual etapa o público está caindo — cada queda é um lugar para melhorar com uma decisão técnica específica. Sem medir etapa por etapa, só existe 'o resultado foi baixo'.",
+    formula:"<code>Conversão de etapa = (pessoas na etapa seguinte) ÷ (pessoas na etapa anterior) × 100</code>",
+    exemplo:'Um funil simplificado:<span class="linha-conta">Impressão:    10.000  (topo)\nClique:         300  → CTR 3,0%\nVisita:          290  → retenção 96,7%\nLead:              5  → captura 1,7%\nCliente:           1  → qualificação 20%</span>A etapa com maior perda é visita → lead (1,7%): é aqui que a página de destino precisa ser revisada antes de qualquer aumento de investimento.',
+    frase:"O funil mostra a etapa quebrada; a decisão é onde atirar o esforço.",
+    fonte:"Apostila Tema 10 — mensuração e leitura de indicadores; ver Lab 06 (funil) e protótipo."
+  },
+  {
+    termo: "Impressões", sigla:"",
+    oque:"O número total de vezes que o anúncio ou conteúdo apareceu — contando cada repetição. Se uma pessoa vê 3 vezes, conta como 3 impressões.",
+    serve:"É a base de CTR, CPM e outras métricas. Mede o quanto se apareceu, não a quantos.",
+    formula:"<code>Impressões = contagem de exibições (evento)</code>",
+    exemplo:'Um post aparece 1.000 vezes para 850 pessoas e 4.000 vezes para 3.100 pessoas:<span class="linha-conta">Impressões: 1.000 + 4.000 = 5.000\nPessoas diferentes: 850 + 3.100 = 3.950</span>Impressão é 'quantas vezes'. Alcance é 'quantas pessoas'. Nunca são o mesmo número.',
+    frase:"Impressão é contagem de exibições — alcance é contagem de gente.",
+    fonte:"Apostila Tema 10 — visualizações."
+  },
+  {
+    termo: "Leads", sigla:"",
+    oque:"Pessoas que manifestaram interesse e deixaram algum contato — nome, e-mail, telefone. Um lead ainda não é um cliente; ele é uma oportunidade.",
+    serve:"É o produto da captação. Sem lead, não há como continuar o relacionamento por e-mail, CRM ou contato direto.",
+    formula:"<code>Leads = contagem de cadastros válidos (evento)</code>",
+    exemplo:'No protótipo, cinco pessoas preencheram o formulário e foram gravadas em <code>localStorage</code>. Isso dá:<span class="linha-conta">Leads: 5\nCliques: 300\nConversão: 5 ÷ 300 × 100 = 1,67%</span>Se você cadastrar mais 3 leads (via "Popular leads"), o painel atualiza automaticamente. É o que mostra a natureza dinâmica do sistema.',
+    frase:"Lead é a porta aberta que precisa de acompanhamento, não a venda fechada.",
+    fonte:"Apostila Tema 10 — captação e interatividade."
+  },
+  {
+    termo: "LGPD", sigla:"Lei Geral de Proteção de Dados",
+    oque:"Lei federal (Lei 13.709/2018) que regula o uso de dados pessoais no Brasil. Exige finalidade declarada, base legal, consentimento informado e possibilidade de exclusão pelo titular.",
+    serve:"Proteger o usuário e definir o que o desenvolvedor pode ou não fazer com dados. Não é só documento de compliance: é regra de negócio que precisa estar no código.",
+    formula:"<code>Consentimento válido = finalidade + base legal + versão + data</code>",
+    exemplo:'No painel do Lab 08 (LGPD), registrar que o usuário clicou em "Aceitar tudo" exige:<span class="linha-conta">{ decisao: "aceito", quando: "2024-05-20T14:32:10Z",\n  versao: "1.0", finalidades: { sessao: true, medicao: true,\n  personalizacao: true } }</span>Sem isso gravado, não é possível demonstrar que houve consentimento — e não é possível demonstrar conformidade.',
+    frase:"Consentimento não é caixa de seleção — é registro rastreável com finalidade.",
+    fonte:"Apostila Tema 10 — privacidade e segurança dos dados dos usuários."
+  },
+  {
+    termo: "Mídia programática", sigla:"",
+    oque:"A compra e venda <strong>automatizada</strong> de espaços publicitários. Em vez de negociar manualmente cada espaço, algoritmos fazem leilões em tempo real entre anunciantes (DSPs) e veículos (SSPs), intermediados por um Ad Exchange.",
+    serve:"Mostrar que a publicidade casual é resultado de uma infraestrutura de software: DSPs do lado do comprador, SSPs do lado do veículo e Ad Exchange no meio.",
+    formula:"<code>Comprador (DSP) ⇄ Ad Exchange ⇄ Vendedor (SSP) → RTB (leilão)</code>",
+    exemplo:'Imagine que uma pessoa abriu um site. O site tem um espaço publicitário disponível. O SSP avisa o Ad Exchange. Três DSPs enviam lances em 100 ms (aproximadamente). O vencedor leva a impressão. Ver o Lab 07 (simulador didático) para a versão em 6 passos.',
+    frase:"Programática é publicidade mediada por software, não por telefonema.",
+    fonte:"Material complementar para DS — Tema 10. Não está na apostila base."
+  },
+  {
+    termo: "Persona", sigla:"",
+    oque:"O retrato detalhado de <strong>um indivíduo</strong> que a campanha quer alcançar: idade, localização, interesses, dores, hábitos digitais e objetivo. Não é o público-alvo (que é o conjunto inteiro).",
+    serve:"Alinhar as escolhas de canal, tom de voz, CTA e criativo. Profissional de marketing não inventa — ele consulta a persona antes de decidir.",
+    formula:"<code>Persona = nome fictício + dados + dor + objetivo + hábitos</code>",
+    exemplo:'No protótipo, a persona do projeto é: Lucas Andrade, 19 anos, Juiz de Fora. Usa o celular 4h/dia, consome Reels e TikTok, pesquisa no Google antes de se inscrever em qualquer coisa. Dor: ' + '"' + 'não sabe por onde começar a estudar programação' + '"' + '. Objetivo: ' + '"' + 'primeira oportunidade em tecnologia em 12 meses' + '"' + '.',
+    frase:"Persona é retrato; público-alvo é o conjunto de retratos parecidos.",
+    fonte:"Apostila Tema 10 — segmentação e personalização."
+  },
+  {
+    termo: "Público-alvo", sigla:"",
+    oque:"O <strong>conjunto</strong> de pessoas com características parecidas com a persona. É para onde a campanha se dirige — não é uma pessoa específica, é uma faixa de mercado.",
+    serve:"Define segmentação: idade, região, interesse, renda, dispositivo. Sem público-alvo claro, a campanha fala para todo mundo e convence ninguém.",
+    formula:"<code>Público-alvo = conjunto de pessoas com características compatíveis com a oferta</code>",
+    exemplo:'Enquanto a persona é ' + '"' + 'Lucas, 19 anos' + '"' + ', o público-alvo é ' + '"' + 'jovens de 16 a 24 anos, zona urbana, interessados em tecnologia, renda familiar média' + '"' + '. É essa faixa que a plataforma de anúncio usa para entregar o criativo.',
+    frase:"Público-alvo é o bairro inteiro; persona é uma pessoa específica desse bairro.",
+    fonte:"Apostila Tema 10 — segmentação e personalização."
+  },
+  {
+    termo: "ROAS", sigla:"Return on Ad Spend",
+    oque:"Quanto de receita a campanha gerou para cada real investido. Um ROAS de 3x significa que R$ 1 investido virou R$ 3 de receita.",
+    serve:"Medir retorno financeiro direto da campanha. Diferente de CTR e CPC, ROAS só faz sentido em campanhas com receita atribuída (venda, ticket, LTV).",
+    formula:"<code>ROAS = receita gerada ÷ investimento</code>",
+    exemplo:'Se a campanha investiu R$ 600 e gerou R$ 1.800 em vendas:<span class="linha-conta">ROAS = R$ 1.800 ÷ R$ 600 = 3,00x</span>Isso quer dizer que cada real voltou como três. ROAS &lt; 1 é prejuízo direto; ROAS &gt; 3 é típico de campanhas saudáveis. A apostila não cita ROAS — o termo entra aqui porque completa o raciocínio de ' + '"' + 'mensuração precisa dos resultados' + '"' + '.',
+    frase:"ROAS mede o retorno financeiro direto por real investido.",
+    fonte:"Material complementar para DS — Tema 10. Não está na apostila base."
+  },
+  {
+    termo: "RTB", sigla:"Real-Time Bidding",
+    oque:"O leilão propriamente dito: quando um espaço publicitário fica disponível, os anunciantes dão lances <strong>em tempo real</strong> e o maior (ou o de melhor pontuação) leva. Tudo em cerca de 100 ms.",
+    serve:"É o mecanismo que faz a mídia programática funcionar. Sem RTB, a venda seria lote a lote — não por impressão individual. Trocar isso em escala é o que permite personalização em massa.",
+    formula:"<code>RTB = requisição de anúncio → lances em &lt;100 ms → vencedor exibido</code>",
+    exemplo:'No Lab 07, três anunciantes (Loja de Tênis, Loja de Celulares, Loja de Roupas) dão lances simultâneos. Vence o de maior valor. O preço pago costuma ser próximo do segundo colocado (modelo de segundo preço) — é isso que mantém o mercado competitivo.',
+    frase:"RTB é o leilão em tempo real; o preço pago raramente é o lance máximo.",
+    fonte:"Material complementar para DS — Tema 10. Ver Lab 07 (simulador didático)."
+  },
+  {
+    termo: "SEO", sigla:"Search Engine Optimization",
+    oque:"Conjunto de técnicas para aparecer melhor nos resultados do Google. Trabalha em três fases: <strong>rastrear</strong> (crawler), <strong>indexar</strong>, <strong>ranquear</strong>.",
+    serve:"Trazer tráfego orgânico (não pago). Bom SEO é consequência de HTML semântico, conteúdo útil, performance e experiência do usuário — não de truque.",
+    formula:"<code>SEO on-page = title (50–60) + description (140–160) + H1 único + URL amigável + palavra-chave coerente</code>",
+    exemplo:'Para a página do curso técnico:<span class="linha-conta">Título:  "Curso técnico de programação em Juiz de Fora | Proz" (52)\nDescrição: 156 caracteres, contendo a palavra-chave\nH1:  "Curso técnico de programação em Juiz de Fora"\nURL:  /curso-tecnico-programacao-juiz-de-fora</span>O Lab 04 (verificador de SEO on-page) confere exatamente esses itens.',
+    frase:"SEO on-page é HTML/CSS/JS bem feito antes de ser truque de ranking.",
+    fonte:"Apostila Tema 10 — SEO (otimização de mecanismos de busca)."
+  }
+];
+
+/* ordem alfabética estável (pt-BR) */
+ENTRADAS.sort(function(a,b) { return a.termo.localeCompare(b.termo, 'pt-BR'); });
+
+function escapar(s) {
+  return String(s).replace(/&(?![a-zA-Z]+;)/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function renderLista(filtro) {
+  var c = document.getElementById('glossario');
+  var f = (filtro || '').toLowerCase().trim();
+  var filtradas = ENTRADAS.filter(function(e) {
+    if (!f) return true;
+    return (e.termo + ' ' + (e.sigla || '') + ' ' + e.oque + ' ' + e.serve + ' ' + e.frase).toLowerCase().indexOf(f) !== -1;
+  });
+  document.getElementById('buscaMeta').innerHTML = f
+    ? 'Resultados para <strong>' + escapar(f) + '</strong>: ' + filtradas.length + ' de ' + ENTRADAS.length + ' termos.'
+    : 'Glossário completo — <strong>' + ENTRADAS.length + '</strong> termos. Digite na busca para filtrar.';
+
+  if (filtradas.length === 0) {
+    c.innerHTML = '<div class="sem-resultado">Nenhum termo encontrado para <strong>' + escapar(f) + '</strong>. Tente parte de uma palavra-chave — ex: "conversão", "CPL", "persona".</div>';
+    return;
+  }
+
+  var html = '';
+  var ultimaLetra = '';
+  filtradas.forEach(function(e) {
+    var letra = e.termo.charAt(0).toUpperCase();
+    if (letra !== ultimaLetra) {
+      html += '<h2 class="letra-titulo">' + letra + '</h2>';
+      ultimaLetra = letra;
+    }
+    var siglaHtml = e.sigla ? '<span class="sigla">' + escapar(e.sigla) + '</span>' : '';
+    html +=
+      '<article class="verbete">' +
+        '<h3>' + escapar(e.termo) + ' ' + siglaHtml + '</h3>' +
+        '<div class="secao"><div class="rotulo">O que é</div><div>' + e.oque + '</div></div>' +
+        '<div class="secao"><div class="rotulo">Para que serve</div><div>' + e.serve + '</div></div>' +
+        '<div class="secao formula"><div class="rotulo">Fórmula</div><div>' + e.formula + '</div></div>' +
+        '<div class="secao exemplo"><div class="rotulo">Exemplo</div><div class="exemplo"><p>' + e.exemplo + '</p></div></div>' +
+        '<div class="secao frase"><div class="rotulo">Em uma frase</div><div class="frase"><p>' + e.frase + '</p></div></div>' +
+        (e.fonte ? '<div class="fonte"><strong>Fonte:</strong> ' + escapar(e.fonte) + '</div>' : '') +
+      '</article>';
+  });
+  c.innerHTML = html;
+}
+
+document.getElementById('busca').addEventListener('input', function() {
+  renderLista(this.value);
+});
+renderLista('');
+</script>
+</body>
+</html>

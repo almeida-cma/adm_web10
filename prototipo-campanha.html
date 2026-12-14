@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protótipo de Campanha Digital • Tema 10 para DS</title>
+<style>
+:root{
+  --bg:#0f172a; --surface:#1e293b; --surface-2:#273449; --card:#0b1220;
+  --primary:#3b82f6; --primary-dark:#1e40af; --accent:#f59e0b;
+  --ok:#10b981; --no:#ef4444; --teal:#14b8a6;
+  --real:#cbd5e1; --meta:#93c5fd;
+  --text:#f8fafc; --text-muted:#cbd5e1; --border:#334155;
+  --radius:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:#0f172a;color:var(--text);min-height:100vh;line-height:1.55;padding:16px 12px 80px;}
+.container{max-width:840px;margin:0 auto;}
+.header{background:linear-gradient(135deg,#1e40af,#0d9488);border-radius:var(--radius);
+  padding:20px 18px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.4);margin-bottom:14px;}
+.header h1{font-size:1.15rem;font-weight:900;color:#fff;}
+.header h1 span{color:#fef08a;}
+.header p{color:#dbeafe;font-size:.82rem;margin-top:4px;}
+.nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:thin;}
+.nav button{background:var(--surface);color:var(--text-muted);border:1px solid var(--border);
+  padding:8px 14px;border-radius:20px;font-family:inherit;font-size:.78rem;font-weight:800;
+  cursor:pointer;white-space:nowrap;transition:.15s;}
+.nav button:hover{background:var(--surface-2);color:#fff;}
+.nav button.active{background:linear-gradient(135deg,#1e40af,#0d9488);color:#fff;border-color:var(--primary);}
+.nav button.limpar{background:#450a0a;border-color:#ef4444;color:#fecaca;}
+.secao{display:none;}
+.secao.active{display:block;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px 16px;margin-bottom:14px;}
+.card h2{font-size:1rem;color:#fff;margin-bottom:10px;border-left:4px solid var(--primary);padding-left:10px;}
+.card h3{font-size:.86rem;color:#7dd3fc;margin:14px 0 6px;font-weight:800;}
+.card p{color:var(--text-muted);font-size:.86rem;margin-bottom:8px;}
+label{display:block;font-size:.74rem;font-weight:800;color:#e2e8f0;margin-bottom:4px;
+  text-transform:uppercase;letter-spacing:.3px;}
+input,textarea,select{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:7px;
+  background:#0b1220;color:#fff;font-family:inherit;font-size:.88rem;margin-bottom:8px;}
+input:focus,textarea:focus{outline:none;border-color:var(--primary);}
+textarea{min-height:52px;resize:vertical;}
+.linha-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.linha-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.btn{background:linear-gradient(135deg,#1e40af,#0d9488);color:#fff;border:none;
+  padding:9px 18px;border-radius:20px;font-weight:800;cursor:pointer;font-family:inherit;font-size:.84rem;transition:.15s;}
+.btn:hover{transform:translateY(-1px);}
+.btn.sec{background:var(--surface-2);border:1px solid var(--border);color:var(--text-muted);}
+.btn.danger{background:#450a0a;border:1px solid var(--no);color:#fecaca;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+
+/* ==== Landing page preview ==== */
+.lp{background:#0b1220;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:10px;}
+.lp-head{background:linear-gradient(135deg,#1e40af,#0d9488);padding:26px 18px;text-align:center;color:#fff;}
+.lp-head h2{border:none;padding:0;margin:0 0 6px;font-size:1.4rem;font-weight:900;color:#fff;}
+.lp-head p{color:#dbeafe;font-size:.9rem;max-width:520px;margin:0 auto;}
+.lp-body{padding:20px 18px;}
+.lp-body p{color:#cbd5e1;font-size:.9rem;margin-bottom:10px;}
+.lp-cta-box{background:#1e293b;border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;margin:12px 0;}
+.cta-grande{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:none;
+  padding:12px 32px;border-radius:24px;font-weight:900;font-size:1rem;cursor:pointer;font-family:inherit;}
+.cta-grande:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(234,88,12,.5);}
+.seo-preview{background:#0b1220;border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-top:8px;font-size:.8rem;line-height:1.55;}
+.seo-preview .url{color:#a7f3d0;font-size:.74rem;}
+.seo-preview .titulo{color:#93c5fd;font-size:.92rem;font-weight:700;margin:2px 0;}
+.seo-preview .desc{color:#94a3b8;font-size:.82rem;}
+.seo-alert{font-size:.74rem;margin-top:6px;}
+.seo-alert span{margin-right:6px;display:inline-block;padding:2px 8px;border-radius:12px;font-weight:800;}
+.seo-alert span.ok{background:#064e3b;color:#a7f3d0;}
+.seo-alert span.av{background:#78350f;color:#fde68a;}
+.seo-alert span.bad{background:#450a0a;color:#fecaca;}
+
+/* ==== Listas de leads ==== */
+.lead-item{background:#0b1220;border:1px solid var(--border);border-radius:8px;padding:10px 12px;
+  margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.84rem;}
+.lead-item strong{color:#fff;}
+.lead-item .meta{font-size:.74rem;color:#94a3b8;}
+.lead-item.enviado{border-left:4px solid var(--ok);}
+.lead-item.pendente{border-left:4px solid var(--accent);}
+.lead-item button{background:#1e293b;border:1px solid var(--border);color:#cbd5e1;
+  padding:4px 10px;border-radius:6px;font-size:.72rem;font-weight:700;cursor:pointer;font-family:inherit;}
+.lead-item button:hover{color:#fff;border-color:var(--primary);}
+.empty{color:#64748b;font-size:.82rem;font-style:italic;padding:10px 0;}
+.contador{font-size:.78rem;font-weight:800;color:#fbbf24;margin-top:6px;}
+.crm-saida{background:#0b1220;border:1px solid var(--border);border-radius:8px;padding:10px 12px;
+  font-size:.78rem;color:#cbd5e1;line-height:1.65;margin-top:10px;}
+.crm-saida .linha{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #334155;font-size:.78rem;}
+.crm-saida .linha:last-child{border-bottom:none;}
+.crm-saida .ok{color:#a7f3d0;}
+.crm-saida .pend{color:#fde68a;}
+
+/* ==== NARRATIVA ==== */
+.narrativa{background:#0b1220;border:2px solid var(--border);border-radius:12px;
+  padding:14px 16px;margin-bottom:12px;}
+.narrativa .cabeca{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;}
+.narrativa .cabeca .num{background:var(--primary-dark);color:#fff;
+  width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:.78rem;flex-shrink:0;}
+.narrativa .cabeca .titulo{font-size:.92rem;font-weight:900;color:#fff;}
+.narrativa .cabeca .tag{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.4px;
+  padding:3px 10px;border-radius:12px;margin-left:auto;}
+.narrativa .cabeca .tag.ok{background:#064e3b;color:#a7f3d0;}
+.narrativa .cabeca .tag.av{background:#78350f;color:#fde68a;}
+.narrativa .cabeca .tag.bad{background:#450a0a;color:#fecaca;}
+.narrativa .cabeca .tag.none{background:#1e293b;color:#94a3b8;}
+
+.passo{border-left:3px solid #475569;padding:6px 12px;margin-bottom:8px;}
+.passo .rotulo{font-size:.68rem;font-weight:900;text-transform:uppercase;
+  letter-spacing:.4px;color:#94a3b8;margin-bottom:2px;}
+.passo p{font-size:.86rem;color:#e2e8f0;line-height:1.55;margin-bottom:0;}
+.passo.pergunta{border-left-color:#f59e0b;}
+.passo.pergunta p{font-style:italic;color:#fde68a;}
+.passo.caminho{border-left-color:#8b5cf6;}
+.passo.caminho p{color:#e9d5ff;}
+.passo.conta{border-left-color:#14b8a6;}
+.passo.veredito{border-left-color:#3b82f6;}
+.passo.veredito p{color:#bfdbfe;font-weight:700;}
+
+.quadro-conta{background:#000;border-radius:8px;padding:12px 14px;
+  font-family:'Courier New',monospace;font-size:.88rem;line-height:1.7;color:#fbbf24;
+  white-space:pre-wrap;word-break:break-word;margin:6px 0;}
+.quadro-conta .chave{color:#7dd3fc;}
+.quadro-conta .sublinha{color:#fef08a;font-weight:900;}
+.quadro-conta .op{color:#94a3b8;}
+
+.dupla-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+.dupla-box .quadro{border-radius:8px;padding:10px 12px;}
+.dupla-box .quadro.real{background:rgba(203,213,225,.12);border-left:4px solid #cbd5e1;}
+.dupla-box .quadro.meta{background:rgba(147,197,253,.12);border-left:4px solid #93c5fd;}
+.dupla-box .quadro .rotulo{font-size:.66rem;font-weight:900;text-transform:uppercase;
+  letter-spacing:.4px;color:#94a3b8;margin-bottom:2px;}
+.dupla-box .quadro .valor{font-size:1.35rem;font-weight:900;line-height:1.15;}
+.dupla-box .quadro.real .valor{color:#e2e8f0;}
+.dupla-box .quadro.meta .valor{color:#93c5fd;}
+.dupla-box .quadro .explica{font-size:.7rem;color:#94a3b8;margin-top:4px;line-height:1.4;}
+
+.leia-voz{background:rgba(245,158,11,.12);border-left:4px solid #f59e0b;border-radius:8px;
+  padding:10px 12px;margin-top:10px;font-size:.86rem;color:#fde68a;line-height:1.55;}
+.leia-voz strong{color:#fff;display:block;font-size:.68rem;text-transform:uppercase;
+  letter-spacing:.4px;margin-bottom:3px;}
+
+.diag{background:#0b1220;border-left:4px solid var(--primary);border-radius:8px;
+  padding:12px 14px;font-size:.86rem;color:#cbd5e1;line-height:1.6;margin-top:12px;}
+.diag strong{color:#fff;}
+
+.caixa-resumo{background:#000;border:1px solid var(--border);border-radius:8px;padding:12px 14px;
+  font-family:'Courier New',monospace;font-size:.78rem;color:#e2e8f0;line-height:1.65;
+  white-space:pre-wrap;max-height:280px;overflow-y:auto;margin-top:8px;}
+
+/* ==== cenário atual ==== */
+.estado-atual{background:#0b1220;border:1px dashed var(--border);border-radius:10px;
+  padding:12px 14px;margin-bottom:12px;font-size:.82rem;color:#cbd5e1;line-height:1.65;}
+.estado-atual strong{color:#fff;}
+.estado-atual .chip{display:inline-block;background:#1e293b;border:1px solid var(--border);
+  padding:3px 10px;border-radius:12px;font-size:.76rem;font-weight:800;margin:2px 4px 2px 0;color:#fef08a;}
+.estado-atual .chip.meta{background:rgba(147,197,253,.15);border-color:#93c5fd;color:#93c5fd;}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:#16a34a;color:#fff;padding:10px 20px;border-radius:20px;font-weight:800;
+  font-size:.84rem;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .3s ease;z-index:999;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.erro{background:#dc2626;}
+.toast.info{background:#1e40af;}
+
+@media (max-width:640px){
+  .linha-2,.linha-3,.dupla-box{grid-template-columns:1fr;}
+  .card{padding:14px 12px;}
+  .lp-head{padding:18px 14px;}
+  .lp-head h2{font-size:1.15rem;}
+  .quadro-conta{font-size:.8rem;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>🧪 Protótipo de <span>Campanha Digital</span></h1>
+    <p>Tema 10 para DS — aula única (3h30). Edite os campos, grave no navegador, veja a conta aberta.</p>
+  </header>
+
+  <nav class="nav" id="nav">
+    <button class="active" data-secao="sec1">1. 🏠 Landing page</button>
+    <button data-secao="sec2">2. 📝 Formulário</button>
+    <button data-secao="sec4">3. 📊 Como os indicadores funcionam</button>
+    <button id="btnLimpar" class="limpar">🗑️ Limpar tudo</button>
+  </nav>
+
+  <!-- ========================= ABA 1: LANDING PAGE ========================= -->
+  <section id="sec1" class="secao active">
+    <div class="card">
+      <h2>🏠 Bloco 03 — Landing page (HTML + CSS + SEO on-page)</h2>
+      <p>Edite os campos à esquerda. A página à direita se monta em tempo real. O botão grande (CTA) leva à aba 2 — é o que o visitante faria.</p>
+
+      <div class="linha-2">
+        <div><label>Título (&lt;title&gt;)</label><input id="lpTitulo"></div>
+        <div><label>Marca</label><input id="lpMarca"></div>
+      </div>
+
+      <label>Meta descrição (140–160 caracteres)</label>
+      <textarea id="lpDescricao"></textarea>
+
+      <div class="linha-2">
+        <div><label>H1 (título principal da página)</label><input id="lpH1"></div>
+        <div><label>Subtítulo curto</label><input id="lpSubtitulo"></div>
+      </div>
+
+      <label>Texto do CTA (a ação que queremos do visitante)</label>
+      <input id="lpCta">
+
+      <label>O que a página oferece (parágrafo)</label>
+      <textarea id="lpOferta"></textarea>
+
+      <div class="linha-2">
+        <div><label>Preço / Investimento</label><input id="lpPreco"></div>
+        <div><label>Prova social</label><input id="lpProva"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btnSalvarLp">💾 Salvar landing page</button>
+        <button class="btn sec" id="btnResetLp">↺ Restaurar demo</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>👁️ O que o visitante vê</h2>
+      <div class="lp">
+        <div class="lp-head">
+          <h2 id="pvH1"></h2>
+          <p id="pvSubtitulo"></p>
+        </div>
+        <div class="lp-body">
+          <h3>Por que este curso?</h3>
+          <p id="pvOferta"></p>
+          <div class="lp-cta-box">
+            <button class="cta-grande" id="pvCta"></button>
+            <p style="margin-top:8px;font-size:.76rem;color:#94a3b8;">Esse é o CTA. Clicar aqui leva para o formulário.</p>
+          </div>
+          <p style="font-size:.8rem;color:#94a3b8;"><strong style="color:#fef08a;">Investimento:</strong> <span id="pvPreco"></span></p>
+          <p style="font-size:.8rem;color:#94a3b8;"><strong style="color:#fef08a;">Prova social:</strong> <span id="pvProva"></span></p>
+        </div>
+      </div>
+
+      <h3>🔎 Como o Google vai exibir esta página</h3>
+      <div class="seo-preview">
+        <div class="url" id="pvUrl"></div>
+        <div class="titulo" id="pvTituloGoogle"></div>
+        <div class="desc" id="pvDescGoogle"></div>
+        <div class="seo-alert" id="pvSeoAlertas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= ABA 2: FORMULÁRIO ========================= -->
+  <section id="sec2" class="secao">
+    <div class="card">
+      <h2>📝 Bloco 04 — Formulário + localStorage</h2>
+      <p>O visitante preenche o formulário. O que ele digita vai para o <strong>localStorage</strong> deste navegador — o aluno pode ver em DevTools → Application → Local Storage, chave <code>pcd_leads_v1</code>.</p>
+
+      <div class="linha-2">
+        <div><label>Nome</label><input id="leadNome" placeholder="Ex: Lucas Andrade"></div>
+        <div><label>E-mail</label><input id="leadEmail" type="email" placeholder="voce@email.com"></div>
+      </div>
+      <label>Cidade (opcional)</label>
+      <input id="leadCidade" placeholder="Ex: Juiz de Fora, MG">
+
+      <div class="btn-row">
+        <button class="btn" id="btnCadastrar">➕ Cadastrar interessado</button>
+        <button class="btn sec" id="btnPopularLeads">⚡ Popular leads de exemplo</button>
+      </div>
+      <div class="contador" id="leadContador"></div>
+    </div>
+
+    <div class="card">
+      <h2>📋 Leads cadastrados neste navegador</h2>
+      <div id="leadLista"></div>
+    </div>
+
+    <div class="card">
+      <h2>📧 Simulação de e-mail / CRM</h2>
+      <p>Automação = gatilho (lead cadastrado) + ação (enviar e-mail, criar registro no CRM). Clique em "Simular automação" para ver esse fluxo.</p>
+      <div class="crm-saida" id="crmSaida"></div>
+      <div class="btn-row">
+        <button class="btn sec" id="btnRodarAutomacao">📧 Simular automação em todos os pendentes</button>
+        <button class="btn danger" id="btnLimparLeads">🗑️ Apagar todos os leads</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================= ABA 3: EXPLICAÇÃO DOS INDICADORES ========================= -->
+  <section id="sec4" class="secao">
+    <div class="card">
+      <h2>📊 Bloco 05 — Como os indicadores funcionam: leia em 4 passos</h2>
+      <p>Cada indicador tem a mesma estrutura: <strong>1)</strong> a pergunta que ele responde; <strong>2)</strong> o caminho em uma frase; <strong>3)</strong> a conta aberta com os seus números; <strong>4)</strong> o veredito contra a meta. Depois, uma frase para ler <em>em voz alta</em>.</p>
+    </div>
+
+    <div class="estado-atual" id="estadoAtual"></div>
+
+    <div id="narrativas"></div>
+
+    <div class="card">
+      <h2>📝 Números e metas (edite e veja a narrativa mudar)</h2>
+      <p>Aqui há dois grupos. <strong>Números da campanha</strong> são o que aconteceu. <strong>Metas</strong> são o que combinamos antes. Nos dois casos, os valores são fictícios. A conta nunca muda — só o resultado.</p>
+
+      <h3>1. Números da campanha (real — fictícios)</h3>
+      <div class="linha-3">
+        <div><label>Impressões</label><input id="mImpressoes" type="number" min="0"></div>
+        <div><label>Cliques</label><input id="mCliques" type="number" min="0"></div>
+        <div><label>Investimento (R$)</label><input id="mInvest" type="number" min="0" step="0.01"></div>
+      </div>
+
+      <h3>2. Metas combinadas antes da campanha</h3>
+      <div class="linha-3">
+        <div><label>Meta de leads</label><input id="mMetaLeads" type="number" min="0"></div>
+        <div><label>Meta de conversão (%)</label><input id="mMetaConv" type="number" min="0" step="0.1"></div>
+        <div><label>Meta de CPL (R$)</label><input id="mMetaCpl" type="number" min="0" step="0.01"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btnSalvarMetricas">💾 Salvar números e metas</button>
+        <button class="btn sec" id="btnResetMetricas">↺ Restaurar demo</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📄 Extrato da campanha</h2>
+      <p>Este extrato mostra os números e metas exatamente como foram preenchidos. É o que o aluno entrega no formulário.</p>
+      <div class="btn-row">
+        <button class="btn" id="btnGerarExtrato">📄 Gerar extrato</button>
+        <button class="btn sec" id="btnCopiarExtrato">📋 Copiar</button>
+      </div>
+      <div class="caixa-resumo" id="caixaResumo"><em style="color:#64748b;">Clique em "Gerar extrato".</em></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast">✅</div>
+
+<script>
+/* ======================================================
+   Protótipo de Campanha Digital — Tema 10 para DS
+   Aula única (3h30). Foco em: por que este indicador existe,
+   como se calcula, o que o resultado significa, e como se
+   compara à meta.
+   ====================================================== */
+
+var CH = {
+  campanha: 'pcd_campanha_v1',
+  leads:    'pcd_leads_v1',
+  crm:      'pcd_crm_v1',
+  metricas: 'pcd_metricas_v1'
+};
+
+var CAMPANHA_PADRAO = {
+  marca:     'Escola Programe',
+  titulo:    'Curso técnico de programação em Juiz de Fora | Programe',
+  descricao: 'Aprenda a programar na prática com o curso técnico de Desenvolvimento de Sistemas da Programe. Formação em 18 meses, turmas noturnas, projetos reais.',
+  h1:        'Curso técnico de programação em Juiz de Fora',
+  subtitulo: 'Aprenda programando de verdade, com projetos e mentoria.',
+  oferta:    'Formação em 18 meses, com projetos reais e mentoria de professores que atuam no mercado.',
+  cta:       'Quero saber mais sobre a próxima turma',
+  preco:     '18x R$ 350 sem juros',
+  prova:     'Mais de 1.200 alunos formados'
+};
+
+/* Metas possíveis — mesmo para toda a turma */
+var METRICAS_PADRAO = {
+  impressoes: 10000,
+  cliques:    300,
+  invest:     600,
+  metaLeads:  4,
+  metaConv:   1.5,
+  metaCpl:    130
+};
+
+var LEADS_DEMO = [
+  { nome: 'Lucas Andrade',    email: 'lucas@exemplo.com',        cidade: 'Juiz de Fora, MG' },
+  { nome: 'Mariana Souza',    email: 'mariana@exemplo.com',      cidade: 'Barbacena, MG' },
+  { nome: 'Pedro Lima',       email: 'pedro@exemplo.com',        cidade: 'Juiz de Fora, MG' },
+  { nome: 'Camila Reis',      email: 'camila@exemplo.com',       cidade: 'Santos Dumont, MG' },
+  { nome: 'José Carlos',      email: 'josecarlos@exemplo.com',   cidade: 'Juiz de Fora, MG' }
+];
+
+/* Cenário misto: 1 atingida, 1 perto, 1 fora */
+var CENARIO_MISTO = {
+  impressoes: 10000,
+  cliques:    300,
+  invest:     600,
+  metaLeads:  8,
+  metaConv:   3,
+  metaCpl:    80
+};
+
+/* ---------- armazenamento seguro ---------- */
+function ler(chave, fallback) {
+  try { var r = localStorage.getItem(chave); return r ? JSON.parse(r) : fallback; }
+  catch (e) { return fallback; }
+}
+function gravar(chave, valor) {
+  try { localStorage.setItem(chave, JSON.stringify(valor)); return true; }
+  catch (e) { mostrarToast('Não foi possível gravar.', 'erro'); return false; }
+}
+function apagar(chave) { try { localStorage.removeItem(chave); } catch(e){} }
+
+function mostrarToast(msg, tipo) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (tipo ? ' ' + tipo : '');
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+function escapar(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function fmtInt(v)   { return isFinite(v) ? Math.round(v).toLocaleString('pt-BR') : '—'; }
+function fmtPct(v)   { return isFinite(v) ? v.toFixed(2).replace('.', ',') + '%' : '—'; }
+function fmtReais(v) { return isFinite(v) ? 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '—'; }
+function fmtData(ts) { try { return new Date(ts).toLocaleString('pt-BR'); } catch (e) { return '—'; } }
+
+/* ======================================================
+   NAVEGAÇÃO
+   ====================================================== */
+function ativarSecao(id) {
+  document.querySelectorAll('.secao').forEach(function(s){ s.classList.remove('active'); });
+  var alvo = document.getElementById(id);
+  if (alvo) alvo.classList.add('active');
+  document.querySelectorAll('#nav button[data-secao]').forEach(function(b){ b.classList.remove('active'); });
+  var btn = document.querySelector('#nav button[data-secao="' + id + '"]');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'sec2') renderLeads();
+  if (id === 'sec4') renderNarrativas();
+}
+document.querySelectorAll('#nav button[data-secao]').forEach(function(b){
+  b.addEventListener('click', function(){ ativarSecao(b.dataset.secao); });
+});
+
+/* ======================================================
+   ABA 1 — LANDING PAGE
+   ====================================================== */
+function campanhaAtual() {
+  var c = ler(CH.campanha, null);
+  return Object.assign({}, CAMPANHA_PADRAO, c || {});
+}
+function preencherFormLp(c) {
+  document.getElementById('lpTitulo').value    = c.titulo;
+  document.getElementById('lpMarca').value     = c.marca;
+  document.getElementById('lpDescricao').value = c.descricao;
+  document.getElementById('lpH1').value        = c.h1;
+  document.getElementById('lpSubtitulo').value = c.subtitulo;
+  document.getElementById('lpCta').value       = c.cta;
+  document.getElementById('lpOferta').value    = c.oferta;
+  document.getElementById('lpPreco').value     = c.preco;
+  document.getElementById('lpProva').value     = c.prova;
+}
+function lerFormLp() {
+  return {
+    marca:     document.getElementById('lpMarca').value.trim(),
+    titulo:    document.getElementById('lpTitulo').value.trim(),
+    descricao: document.getElementById('lpDescricao').value.trim(),
+    h1:        document.getElementById('lpH1').value.trim(),
+    subtitulo: document.getElementById('lpSubtitulo').value.trim(),
+    oferta:    document.getElementById('lpOferta').value.trim(),
+    cta:       document.getElementById('lpCta').value.trim(),
+    preco:     document.getElementById('lpPreco').value.trim(),
+    prova:     document.getElementById('lpProva').value.trim()
+  };
+}
+function urlAmigavel(txt) {
+  return String(txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9\s-]/g,'').trim().replace(/\s+/g,'-').replace(/-+/g,'-').substring(0,60);
+}
+function alertasSeo(c) {
+  var out = [];
+  var tl = c.titulo.length, dl = c.descricao.length;
+  if (tl >= 50 && tl <= 60) out.push('<span class="ok">✓ Título (' + tl + '/50–60)</span>');
+  else if (tl >= 40 && tl <= 70) out.push('<span class="av">Título perto (' + tl + ')</span>');
+  else out.push('<span class="bad">Título fora (' + tl + ')</span>');
+
+  if (dl >= 140 && dl <= 160) out.push('<span class="ok">✓ Descrição (' + dl + '/140–160)</span>');
+  else if (dl >= 100 && dl <= 180) out.push('<span class="av">Descrição perto (' + dl + ')</span>');
+  else out.push('<span class="bad">Descrição fora (' + dl + ')</span>');
+
+  if (c.h1.length >= 10 && c.h1.length <= 70) out.push('<span class="ok">✓ H1</span>');
+  else out.push('<span class="av">H1 curto ou longo</span>');
+  return out.join('');
+}
+function renderPreviewLp() {
+  var c = lerFormLp();
+  document.getElementById('pvH1').textContent        = c.h1 || '(H1 vazio)';
+  document.getElementById('pvSubtitulo').textContent = c.subtitulo || '(subtítulo vazio)';
+  document.getElementById('pvOferta').textContent    = c.oferta || '(oferta vazia)';
+  document.getElementById('pvCta').textContent       = c.cta || 'Quero saber mais';
+  document.getElementById('pvPreco').textContent     = c.preco || '—';
+  document.getElementById('pvProva').textContent     = c.prova || '—';
+  document.getElementById('pvTituloGoogle').textContent = c.titulo || '(title vazio)';
+  document.getElementById('pvDescGoogle').textContent   = c.descricao || '(description vazia)';
+  document.getElementById('pvUrl').textContent = 'https://exemplo.com/' + (urlAmigavel(c.titulo) || 'landing-page');
+  document.getElementById('pvSeoAlertas').innerHTML = alertasSeo(c);
+}
+['lpTitulo','lpMarca','lpDescricao','lpH1','lpSubtitulo','lpCta','lpOferta','lpPreco','lpProva'].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) el.addEventListener('input', renderPreviewLp);
+});
+document.getElementById('btnSalvarLp').addEventListener('click', function(){
+  var c = lerFormLp();
+  if (!c.h1 || !c.marca) { mostrarToast('Preencha ao menos H1 e Marca.', 'erro'); return; }
+  gravar(CH.campanha, c);
+  renderPreviewLp();
+  mostrarToast('Landing page salva.', 'ok');
+});
+document.getElementById('btnResetLp').addEventListener('click', function(){
+  preencherFormLp(CAMPANHA_PADRAO);
+  apagar(CH.campanha);
+  renderPreviewLp();
+  mostrarToast('Landing page restaurada para o demo.', 'info');
+});
+document.getElementById('pvCta').addEventListener('click', function(){
+  ativarSecao('sec2');
+  document.getElementById('leadNome').focus();
+});
+
+/* ======================================================
+   ABA 2 — LEADS + AUTOMAÇÃO
+   ====================================================== */
+function lerLeads() { var l = ler(CH.leads, null); return Array.isArray(l) ? l : []; }
+function gravarLeads(a) { gravar(CH.leads, a); }
+function lerCrm()   { var c = ler(CH.crm, null);   return Array.isArray(c) ? c : []; }
+function gravarCrm(a)   { gravar(CH.crm, a); }
+
+function renderLeads() {
+  var arr = lerLeads();
+  var cont = document.getElementById('leadContador');
+  if (arr.length === 0) {
+    cont.textContent = '';
+    document.getElementById('leadLista').innerHTML =
+      '<div class="empty">Nenhum lead cadastrado. Cadastre um ou clique em "Popular leads de exemplo".</div>';
+  } else {
+    var enviados = arr.filter(function(l){ return l.crm; }).length;
+    cont.textContent = arr.length + ' lead(s) no localStorage • ' + enviados + ' no CRM • ' + (arr.length - enviados) + ' pendente(s)';
+    var html = '';
+    arr.slice().reverse().forEach(function(l){
+      var badge = l.crm ? '✅ no CRM' : '⏳ pendente';
+      html += '<div class="lead-item ' + (l.crm ? 'enviado' : 'pendente') + '">' +
+                '<div><strong>' + escapar(l.nome) + '</strong> — ' + badge + '<br>' +
+                  '<span class="meta">' + escapar(l.email) + (l.cidade ? ' • ' + escapar(l.cidade) : '') + ' • ' + fmtData(l.em) + '</span>' +
+                '</div>' +
+                '<div style="display:flex;gap:4px;flex-wrap:wrap;">' +
+                  '<button type="button" onclick="simularAutomacao(' + l.id + ')">📧 Simular automação</button>' +
+                  '<button type="button" onclick="removerLead(' + l.id + ')">🗑️ Remover</button>' +
+                '</div>' +
+              '</div>';
+    });
+    document.getElementById('leadLista').innerHTML = html;
+  }
+  renderCrm();
+}
+function renderCrm() {
+  var c = lerCrm();
+  var box = document.getElementById('crmSaida');
+  if (c.length === 0) {
+    box.innerHTML = '<em style="color:#94a3b8;">Nenhum registro de CRM ainda.</em>';
+    return;
+  }
+  var html = '<strong style="color:#7dd3fc;">Últimos ' + c.length + ' registros:</strong>';
+  c.slice().reverse().forEach(function(r){
+    html += '<div class="linha">' +
+              '<span><strong>' + escapar(r.nome) + '</strong> — ' + escapar(r.tipo) + '</span>' +
+              '<span class="' + (r.tipo === 'E-mail de boas-vindas' ? 'ok' : 'pend') + '">' + fmtData(r.quando) + '</span>' +
+            '</div>';
+  });
+  box.innerHTML = html;
+}
+function emailValido(e) {
+  if (typeof e !== 'string') return false;
+  e = e.trim();
+  if (e.length < 5 || e.indexOf('@') === -1) return false;
+  var p = e.split('@');
+  return p.length === 2 && p[0].length > 0 && p[1].indexOf('.') !== -1;
+}
+document.getElementById('btnCadastrar').addEventListener('click', function(){
+  var nome   = document.getElementById('leadNome').value.trim();
+  var email  = document.getElementById('leadEmail').value.trim();
+  var cidade = document.getElementById('leadCidade').value.trim();
+  if (nome.length < 2) { mostrarToast('Informe o nome.', 'erro'); return; }
+  if (!emailValido(email)) { mostrarToast('E-mail inválido.', 'erro'); return; }
+  var arr = lerLeads();
+  var id = arr.length ? Math.max.apply(null, arr.map(function(x){ return x.id; })) + 1 : 1;
+  arr.push({ id: id, nome: nome, email: email, cidade: cidade, em: Date.now(), crm: false });
+  gravarLeads(arr);
+  document.getElementById('leadNome').value = '';
+  document.getElementById('leadEmail').value = '';
+  document.getElementById('leadCidade').value = '';
+  renderLeads();
+  mostrarToast('Lead cadastrado.', 'ok');
+});
+document.getElementById('btnPopularLeads').addEventListener('click', function(){
+  var arr = lerLeads();
+  var maxId = arr.length ? Math.max.apply(null, arr.map(function(x){ return x.id; })) : 0;
+  LEADS_DEMO.forEach(function(l){ maxId++; arr.push({ id: maxId, nome: l.nome, email: l.email, cidade: l.cidade, em: Date.now(), crm: false }); });
+  gravarLeads(arr);
+  renderLeads();
+  mostrarToast(LEADS_DEMO.length + ' leads adicionados.', 'ok');
+});
+function removerLead(id) {
+  gravarLeads(lerLeads().filter(function(l){ return l.id !== id; }));
+  renderLeads();
+  mostrarToast('Lead removido.', 'info');
+}
+function simularAutomacao(id) {
+  var arr = lerLeads();
+  var lead = arr.filter(function(l){ return l.id === id; })[0];
+  if (!lead) { mostrarToast('Lead não encontrado.', 'erro'); return; }
+  if (lead.crm) { mostrarToast('Lead já passou pela automação.', 'info'); return; }
+  lead.crm = true;
+  gravarLeads(arr);
+  var crm = lerCrm();
+  crm.push({ nome: lead.nome, tipo: 'E-mail de boas-vindas', quando: Date.now() });
+  crm.push({ nome: lead.nome, tipo: 'Registro criado no CRM', quando: Date.now() + 500 });
+  if (crm.length > 40) crm = crm.slice(-40);
+  gravarCrm(crm);
+  renderLeads();
+  mostrarToast('Automação simulada.', 'ok');
+}
+document.getElementById('btnRodarAutomacao').addEventListener('click', function(){
+  var arr = lerLeads();
+  var pend = arr.filter(function(l){ return !l.crm; });
+  if (pend.length === 0) { mostrarToast('Nenhum lead pendente.', 'info'); return; }
+  var crm = lerCrm();
+  pend.forEach(function(l){
+    l.crm = true;
+    crm.push({ nome: l.nome, tipo: 'E-mail de boas-vindas', quando: Date.now() });
+    crm.push({ nome: l.nome, tipo: 'Registro criado no CRM', quando: Date.now() + 500 });
+  });
+  if (crm.length > 40) crm = crm.slice(-40);
+  gravarLeads(arr);
+  gravarCrm(crm);
+  renderLeads();
+  mostrarToast('Automação simulada para ' + pend.length + ' lead(s).', 'ok');
+});
+document.getElementById('btnLimparLeads').addEventListener('click', function(){
+  if (!confirm('Apagar TODOS os leads e o CRM deste navegador?')) return;
+  apagar(CH.leads); apagar(CH.crm);
+  renderLeads();
+  mostrarToast('Leads apagados.', 'info');
+});
+
+/* ======================================================
+   ABA 3 — NARRATIVA EM 4 PASSOS
+   ====================================================== */
+function metricasAtuais() {
+  var m = ler(CH.metricas, null);
+  return Object.assign({}, METRICAS_PADRAO, m || {});
+}
+function preencherFormMetricas(m) {
+  document.getElementById('mImpressoes').value = m.impressoes;
+  document.getElementById('mCliques').value    = m.cliques;
+  document.getElementById('mInvest').value     = m.invest;
+  document.getElementById('mMetaLeads').value  = m.metaLeads;
+  document.getElementById('mMetaConv').value   = m.metaConv;
+  document.getElementById('mMetaCpl').value    = m.metaCpl;
+}
+function lerFormMetricas() {
+  return {
+    impressoes: parseFloat(document.getElementById('mImpressoes').value) || 0,
+    cliques:    parseFloat(document.getElementById('mCliques').value) || 0,
+    invest:     parseFloat(document.getElementById('mInvest').value) || 0,
+    metaLeads:  parseFloat(document.getElementById('mMetaLeads').value) || 0,
+    metaConv:   parseFloat(document.getElementById('mMetaConv').value) || 0,
+    metaCpl:    parseFloat(document.getElementById('mMetaCpl').value) || 0
+  };
+}
+function calcular() {
+  var m = lerFormMetricas();
+  var leads = lerLeads().length;
+  var converteu = m.cliques > 0 ? (leads / m.cliques) * 100 : NaN;
+  var cpl       = leads > 0 ? m.invest / leads : NaN;
+  var ctr       = m.impressoes > 0 ? (m.cliques / m.impressoes) * 100 : NaN;
+  return { m: m, leads: leads, ctr: ctr, converteu: converteu, cpl: cpl };
+}
+
+function statusDe(real, meta, tipo) {
+  if (!isFinite(real) || !isFinite(meta) || meta === 0) return 'none';
+  if (tipo === 'maior_melhor') {
+    if (real >= meta) return 'ok';
+    if (real >= meta * 0.75) return 'av';
+    return 'bad';
+  } else {
+    if (real <= meta) return 'ok';
+    if (real <= meta * 1.25) return 'av';
+    return 'bad';
+  }
+}
+function rotuloStatus(s) {
+  return s === 'ok' ? 'Meta atingida' : (s === 'av' ? 'Perto da meta' : (s === 'bad' ? 'Fora da meta' : 'Sem dados'));
+}
+
+function blocoConversao(r) {
+  var m = r.m, leads = r.leads;
+  var st = statusDe(r.converteu, m.metaConv, 'maior_melhor');
+
+  var passo1 =
+    '<div class="passo pergunta"><div class="rotulo">Pergunta que este indicador responde</div>' +
+    '<p>"Do total de pessoas que clicaram no anúncio, quantas viraram lead (se cadastraram)?"</p></div>';
+
+  var passo2 =
+    '<div class="passo caminho"><div class="rotulo">O caminho, em uma frase</div>' +
+    '<p>Você pega os leads que se cadastraram, divide pelos cliques que chegaram ao formulário e multiplica por 100 para virar porcentagem.</p></div>';
+
+  var passo3 =
+    '<div class="passo conta"><div class="rotulo">A conta, aberta (com os seus números)</div>' +
+    '<div class="quadro-conta">' +
+      '<span class="chave">leads</span>   <span class="op">=</span> ' + fmtInt(leads) + '\n' +
+      '<span class="chave">cliques</span> <span class="op">=</span> ' + fmtInt(m.cliques) + '\n' +
+      '\n' +
+      'leads ÷ cliques × 100\n' +
+      fmtInt(leads) + ' ÷ ' + fmtInt(m.cliques) + ' × 100\n' +
+      '<span class="op">=</span> ' + (m.cliques ? (leads / m.cliques).toFixed(4) : '—') + ' × 100\n' +
+      '<span class="op">=</span> <span class="sublinha">' + fmtPct(r.converteu) + '</span>' +
+    '</div></div>';
+
+  var passo4 =
+    '<div class="passo veredito"><div class="rotulo">Veredito contra a meta</div>' +
+    '<p>' + (st === 'ok' ? '✅ A taxa de conversão atingiu a meta.' :
+            st === 'av' ? '⚠️ A taxa ficou perto da meta — vale olhar de novo.' :
+            st === 'bad' ? '❌ A taxa está fora da meta: o formulário não está convertendo.' :
+            'Sem dados suficientes para comparar.') + '</p></div>';
+
+  var dupla =
+    '<div class="dupla-box">' +
+      '<div class="quadro real"><div class="rotulo">Real (aconteceu)</div>' +
+        '<div class="valor">' + fmtPct(r.converteu) + '</div>' +
+        '<div class="explica">' + fmtInt(leads) + ' leads ÷ ' + fmtInt(m.cliques) + ' cliques × 100</div></div>' +
+      '<div class="quadro meta"><div class="rotulo">Meta (combinado)</div>' +
+        '<div class="valor">' + fmtPct(m.metaConv) + '</div>' +
+        '<div class="explica">Meta combinada antes da campanha</div></div>' +
+    '</div>';
+
+  var leia =
+    '<div class="leia-voz"><strong>Leia em voz alta</strong>"De cada 100 cliques, ' +
+    (isFinite(r.converteu) ? r.converteu.toFixed(2).replace('.', ',') : '—') +
+    ' viraram lead. Nossa meta era ' +
+    (isFinite(m.metaConv) ? m.metaConv.toFixed(2).replace('.', ',') : '—') + ' — por isso o status é: ' +
+    rotuloStatus(st).toLowerCase() + '."</div>';
+
+  return '<div class="narrativa">' +
+    '<div class="cabeca">' +
+      '<div class="num">1</div>' +
+      '<div class="titulo">Taxa de conversão</div>' +
+      '<div class="tag ' + st + '">' + rotuloStatus(st) + '</div>' +
+    '</div>' +
+    passo1 + passo2 + passo3 + passo4 + dupla + leia +
+    '</div>';
+}
+
+function blocoCpl(r) {
+  var m = r.m, leads = r.leads;
+  var st = statusDe(r.cpl, m.metaCpl, 'menor_melhor');
+
+  var passo1 =
+    '<div class="passo pergunta"><div class="rotulo">Pergunta que este indicador responde</div>' +
+    '<p>"Quanto custou, em média, cada lead que se cadastrou?"</p></div>';
+
+  var passo2 =
+    '<div class="passo caminho"><div class="rotulo">O caminho, em uma frase</div>' +
+    '<p>Você pega o dinheiro investido, divide pelo número de leads que se cadastraram — o resultado é o custo por lead.</p></div>';
+
+  var passo3 =
+    '<div class="passo conta"><div class="rotulo">A conta, aberta (com os seus números)</div>' +
+    '<div class="quadro-conta">' +
+      '<span class="chave">investimento</span> <span class="op">=</span> ' + fmtReais(m.invest) + '\n' +
+      '<span class="chave">leads</span>        <span class="op">=</span> ' + fmtInt(leads) + '\n' +
+      '\n' +
+      'investimento ÷ leads\n' +
+      fmtReais(m.invest) + ' ÷ ' + fmtInt(leads) + '\n' +
+      '<span class="op">=</span> <span class="sublinha">' + fmtReais(r.cpl) + '</span>' +
+    '</div></div>';
+
+  var passo4 =
+    '<div class="passo veredito"><div class="rotulo">Veredito contra a meta</div>' +
+    '<p>' + (st === 'ok' ? '✅ CPL dentro da meta: o lead saiu mais barato que o combinado.' :
+            st === 'av' ? '⚠️ CPL perto da meta.' :
+            st === 'bad' ? '❌ CPL acima da meta: o lead está custando mais caro que o combinado.' :
+            'Sem dados suficientes (informe o investimento e ao menos 1 lead).') + '</p></div>';
+
+  var dupla =
+    '<div class="dupla-box">' +
+      '<div class="quadro real"><div class="rotulo">Real (aconteceu)</div>' +
+        '<div class="valor">' + fmtReais(r.cpl) + '</div>' +
+        '<div class="explica">' + fmtReais(m.invest) + ' ÷ ' + fmtInt(leads) + ' leads</div></div>' +
+      '<div class="quadro meta"><div class="rotulo">Meta (combinado)</div>' +
+        '<div class="valor">' + fmtReais(m.metaCpl) + '</div>' +
+        '<div class="explica">Quanto aceitamos pagar por lead</div></div>' +
+    '</div>';
+
+  var leia =
+    '<div class="leia-voz"><strong>Leia em voz alta</strong>"Cada lead custou ' + fmtReais(r.cpl) +
+    '. Nossa meta era pagar no máximo ' + fmtReais(m.metaCpl) +
+    ' — por isso o status é: ' + rotuloStatus(st).toLowerCase() + '."</div>';
+
+  return '<div class="narrativa">' +
+    '<div class="cabeca">' +
+      '<div class="num">2</div>' +
+      '<div class="titulo">CPL — Custo por Lead</div>' +
+      '<div class="tag ' + st + '">' + rotuloStatus(st) + '</div>' +
+    '</div>' +
+    passo1 + passo2 + passo3 + passo4 + dupla + leia +
+    '</div>';
+}
+
+function blocoLeads(r) {
+  var m = r.m, leads = r.leads;
+  var st = statusDe(leads, m.metaLeads, 'maior_melhor');
+
+  var passo1 =
+    '<div class="passo pergunta"><div class="rotulo">Pergunta que este indicador responde</div>' +
+    '<p>"Quantas pessoas, de fato, se cadastraram durante a campanha?"</p></div>';
+
+  var passo2 =
+    '<div class="passo caminho"><div class="rotulo">O caminho, em uma frase</div>' +
+    '<p>Basta contar — é literalmente o número de leads que você registrou na aba 2 (Formulário).</p></div>';
+
+  var passo3 =
+    '<div class="passo conta"><div class="rotulo">A conta, aberta</div>' +
+    '<div class="quadro-conta">' +
+      '<span class="chave">contagem de leads</span> <span class="op">=</span> <span class="sublinha">' + fmtInt(leads) + '</span>' +
+    '</div></div>';
+
+  var passo4 =
+    '<div class="passo veredito"><div class="rotulo">Veredito contra a meta</div>' +
+    '<p>' + (st === 'ok' ? '✅ Volume de leads dentro da meta.' :
+            st === 'av' ? '⚠️ Volume de leads perto da meta.' :
+            st === 'bad' ? '❌ Volume de leads abaixo da meta: falta alcance.' :
+            'Sem dados suficientes.') + '</p></div>';
+
+  var dupla =
+    '<div class="dupla-box">' +
+      '<div class="quadro real"><div class="rotulo">Real (aconteceu)</div>' +
+        '<div class="valor">' + fmtInt(leads) + '</div>' +
+        '<div class="explica">Contagem real na aba 2 (localStorage)</div></div>' +
+      '<div class="quadro meta"><div class="rotulo">Meta (combinado)</div>' +
+        '<div class="valor">' + fmtInt(m.metaLeads) + '</div>' +
+        '<div class="explica">Quantos leads combinamos gerar</div></div>' +
+    '</div>';
+
+  var leia =
+    '<div class="leia-voz"><strong>Leia em voz alta</strong>"Conseguimos ' + fmtInt(leads) +
+    ' leads. Nossa meta era ' + fmtInt(m.metaLeads) +
+    ' — por isso o status é: ' + rotuloStatus(st).toLowerCase() + '."</div>';
+
+  return '<div class="narrativa">' +
+    '<div class="cabeca">' +
+      '<div class="num">3</div>' +
+      '<div class="titulo">Volume de leads</div>' +
+      '<div class="tag ' + st + '">' + rotuloStatus(st) + '</div>' +
+    '</div>' +
+    passo1 + passo2 + passo3 + passo4 + dupla + leia +
+    '</div>';
+}
+
+function renderEstadoAtual(r) {
+  var m = r.m;
+  var chip = function(txt, tipo) {
+    return '<span class="chip' + (tipo === 'meta' ? ' meta' : '') + '">' + escapar(txt) + '</span>';
+  };
+  var html =
+    '<div><strong>Situação atual dos dados</strong></div>' +
+    '<div>Leads cadastrados (real): ' + chip(fmtInt(r.leads)) + '</div>' +
+    '<div>Impressões (real): ' + chip(fmtInt(m.impressoes)) + ' &nbsp; Cliques (real): ' + chip(fmtInt(m.cliques)) + ' &nbsp; Investimento (real): ' + chip(fmtReais(m.invest)) + '</div>' +
+    '<div>Metas combinadas: ' + chip(fmtInt(m.metaLeads),'meta') + chip(fmtPct(m.metaConv),'meta') + chip(fmtReais(m.metaCpl),'meta') + '</div>' +
+    '<div style="margin-top:6px;color:#94a3b8;">À medida que você muda um número ou cadastra um lead, todas as narrativas abaixo se atualizam juntas.</div>';
+  document.getElementById('estadoAtual').innerHTML = html;
+}
+
+function renderNarrativas() {
+  var r = calcular();
+  renderEstadoAtual(r);
+
+  var html = '';
+  html += blocoConversao(r);
+  html += blocoCpl(r);
+  html += blocoLeads(r);
+
+  var stConv = statusDe(r.converteu, r.m.metaConv, 'maior_melhor');
+  var stCpl  = statusDe(r.cpl,       r.m.metaCpl, 'menor_melhor');
+  var stLead = statusDe(r.leads,     r.m.metaLeads, 'maior_melhor');
+
+  var diag = '';
+  if (r.leads === 0) {
+    diag = '⚠️ <strong>Sem leads ainda.</strong> Volte à aba 2 e cadastre ao menos 1 (ou clique em "Popular leads de exemplo") para que as contas façam sentido.';
+  } else if (stConv === 'bad') {
+    diag = '❌ <strong>Próximo passo: conversão.</strong> O problema não é o volume de cliques — é o que acontece na página. Reveja a oferta, a prova social e o texto do CTA antes de investir mais.';
+  } else if (stCpl === 'bad') {
+    diag = '❌ <strong>Próximo passo: custo.</strong> A conversão pode estar boa, mas o dinheiro está saindo caro por lead. Duas alavancas: subir a conversão (para dividir o mesmo investimento por mais leads) ou trocar o criativo.';
+  } else if (stLead === 'bad') {
+    diag = '❌ <strong>Próximo passo: alcance.</strong> A conversão e o custo estão razoáveis; falta aparecer mais. Aumentar impressões ou reinvestir o que já funciona.';
+  } else if (stConv === 'ok' && stCpl === 'ok' && stLead === 'ok') {
+    diag = '✅ <strong>Tudo dentro da meta.</strong> O próximo passo é testar um criativo novo e verificar se a conversão sobe ainda mais — sem mexer no investimento total.';
+  } else {
+    diag = '⚠️ <strong>Combinação mista.</strong> Algumas metas foram atingidas, outras não. Foque primeiro na que está marcada com ❌ — é ali que uma única mudança muda o resultado.';
+  }
+
+  html += '<div class="diag">' + diag + '</div>';
+  document.getElementById('narrativas').innerHTML = html;
+}
+
+['mImpressoes','mCliques','mInvest','mMetaLeads','mMetaConv','mMetaCpl'].forEach(function(id){
+  var el = document.getElementById(id);
+  if (el) el.addEventListener('input', function(){ renderNarrativas(); });
+});
+document.getElementById('btnSalvarMetricas').addEventListener('click', function(){
+  var m = lerFormMetricas();
+  if (m.impressoes <= 0 || m.cliques <= 0) { mostrarToast('Preencha impressões e cliques (>0).', 'erro'); return; }
+  gravar(CH.metricas, m);
+  renderNarrativas();
+  mostrarToast('Números e metas salvos.', 'ok');
+});
+document.getElementById('btnResetMetricas').addEventListener('click', function(){
+  preencherFormMetricas(METRICAS_PADRAO);
+  apagar(CH.metricas);
+  renderNarrativas();
+  mostrarToast('Números e metas restaurados para o demo.', 'info');
+});
+
+/* ======================================================
+   EXTRATO DA CAMPANHA
+   ====================================================== */
+document.getElementById('btnGerarExtrato').addEventListener('click', gerarExtrato);
+document.getElementById('btnCopiarExtrato').addEventListener('click', function(){
+  var txt = document.getElementById('caixaResumo').textContent.trim();
+  if (!txt || txt.indexOf('Clique em') !== -1) { mostrarToast('Gere o extrato primeiro.', 'erro'); return; }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(function(){ mostrarToast('Extrato copiado.', 'ok'); }).catch(fallbackCopy);
+  } else fallbackCopy(txt);
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); mostrarToast('Extrato copiado.', 'ok'); }
+    catch (e) { mostrarToast('Não foi possível copiar.', 'erro'); }
+    document.body.removeChild(ta);
+  }
+});
+
+function gerarExtrato() {
+  var c = campanhaAtual();
+  var r = calcular();
+  var m = r.m;
+  var leads = lerLeads();
+  var crm = lerCrm();
+
+  var l = [];
+  l.push('==================================================');
+  l.push('EXTRATO DA CAMPANHA — TEMA 10 (MARKETING DIGITAL PARA DS • AULA ÚNICA 3h30)');
+  l.push('Data: ' + new Date().toLocaleString('pt-BR'));
+  l.push('==================================================');
+  l.push('');
+  l.push('1) IDENTIDADE');
+  l.push('   Marca: ' + c.marca);
+  l.push('   Título (SEO): ' + c.titulo);
+  l.push('   Descrição (meta): ' + c.descricao);
+  l.push('   URL sugerida: https://exemplo.com/' + (urlAmigavel(c.titulo) || 'landing-page'));
+  l.push('');
+  l.push('2) LANDING PAGE');
+  l.push('   H1: ' + c.h1);
+  l.push('   Subtítulo: ' + c.subtitulo);
+  l.push('   CTA: ' + c.cta);
+  l.push('   Oferta: ' + c.oferta);
+  l.push('   Preço: ' + c.preco);
+  l.push('   Prova social: ' + c.prova);
+  l.push('');
+  l.push('3) COLETA DE INTERESSADOS');
+  l.push('   Leads no localStorage: ' + leads.length);
+  l.push('   Registros de CRM: ' + crm.length);
+  l.push('');
+  l.push('4) INDICADORES');
+  l.push('   Impressões: ' + fmtInt(m.impressoes) + '   Cliques: ' + fmtInt(m.cliques) + '   Investimento: ' + fmtReais(m.invest));
+  l.push('   Taxa de conversão (real x meta): ' + fmtPct(r.converteu) + ' x ' + fmtPct(m.metaConv));
+  l.push('   CPL (real x meta): ' + fmtReais(r.cpl) + ' x ' + fmtReais(m.metaCpl));
+  l.push('   Volume de leads (real x meta): ' + fmtInt(r.leads) + ' x ' + fmtInt(m.metaLeads));
+  l.push('');
+  l.push('5) EM UMA FRASE');
+  var stConv = statusDe(r.converteu, m.metaConv, 'maior_melhor');
+  var stCpl  = statusDe(r.cpl,       m.metaCpl, 'menor_melhor');
+  var stLead = statusDe(r.leads,     m.metaLeads, 'maior_melhor');
+  l.push('   Conversão: ' + rotuloStatus(stConv) + ' | Custo: ' + rotuloStatus(stCpl) + ' | Volume: ' + rotuloStatus(stLead));
+  l.push('==================================================');
+
+  document.getElementById('caixaResumo').textContent = l.join('\n');
+  mostrarToast('Extrato gerado.', 'ok');
+}
+
+/* ======================================================
+   LIMPAR TUDO + INICIALIZAR
+   ====================================================== */
+document.getElementById('btnLimpar').addEventListener('click', function(){
+  if (!confirm('Apagar TUDO (landing page, leads, CRM, números, metas) deste navegador?')) return;
+  apagar(CH.campanha); apagar(CH.leads); apagar(CH.crm); apagar(CH.metricas);
+  inicializar();
+  mostrarToast('Tudo apagado. Recarregado com o demo.', 'info');
+});
+
+function inicializar() {
+  preencherFormLp(campanhaAtual());
+  renderPreviewLp();
+  preencherFormMetricas(metricasAtuais());
+  renderLeads();
+  renderNarrativas();
+  gerarExtrato();
+}
+
+window.addEventListener('DOMContentLoaded', inicializar);
+</script>
+</body>
+</html>

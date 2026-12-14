@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 Tema 10 • Marketing Digital para Desenvolvimento de Sistemas — Guia Rápido</title>
+<style>
+  :root{
+    --bg:#0b1220; --surface:#151f36; --surface-2:#1c2a44;
+    --primary:#3b82f6; --primary-dark:#1e40af; --accent:#f59e0b;
+    --blue:#38bdf8; --teal:#14b8a6; --pink:#ec4899; --ok:#10b981; --no:#ef4444;
+    --text:#f8fafc; --text-muted:#cbd5e1; --border:#2a3854;
+    --radius:16px; --trans:all .2s ease;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+    background:radial-gradient(circle at 10% 12%,#0c1a3d 0%,var(--bg) 65%);
+    color:var(--text);min-height:100vh;line-height:1.6;padding:20px 14px 80px;}
+  .container{max-width:900px;margin:0 auto;}
+  .header{background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 45%,#0d9488 100%);
+    border-radius:var(--radius);padding:28px 22px;text-align:center;
+    box-shadow:0 12px 35px rgba(0,0,0,.4);margin-bottom:18px;}
+  .header h1{font-size:clamp(1.3rem,3.5vw,1.7rem);font-weight:900;letter-spacing:-.5px;
+    color:#fff;margin-bottom:6px;}
+  .header h1 span{color:#fef08a;}
+  .header p{color:#dbeafe;font-size:.9rem;max-width:680px;margin:0 auto;}
+  .header .aviso{margin-top:12px;font-size:.76rem;color:#fef08a;opacity:.9;}
+  .tabs-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:thin;}
+  .tab-btn{background:var(--surface);color:var(--text-muted);border:1px solid var(--border);
+    padding:9px 14px;border-radius:30px;font-size:.78rem;font-weight:700;
+    cursor:pointer;white-space:nowrap;transition:var(--trans);font-family:inherit;}
+  .tab-btn:hover{color:#fff;background:var(--surface-2);}
+  .tab-btn.active{background:linear-gradient(135deg,#1e40af,#0d9488);color:#fff;
+    border-color:var(--primary);box-shadow:0 0 12px rgba(59,130,246,.4);}
+  .tab-content{display:none;animation:fade .25s ease;}
+  .tab-content.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+  .card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);
+    padding:22px 20px;margin-bottom:16px;box-shadow:0 8px 22px rgba(0,0,0,.3);}
+  .card h2{font-size:1.15rem;color:#fff;margin-bottom:12px;display:flex;align-items:center;
+    gap:10px;border-left:5px solid var(--primary);padding-left:12px;line-height:1.35;}
+  .card h3{font-size:.92rem;color:var(--blue);margin:16px 0 6px;display:flex;align-items:center;gap:6px;}
+  .card h3:first-of-type{margin-top:0;}
+  .card p{color:var(--text-muted);font-size:.9rem;margin-bottom:8px;}
+  .card p strong{color:#fff;}
+  .card ul{padding-left:20px;color:var(--text-muted);font-size:.88rem;line-height:1.7;margin-bottom:8px;}
+  .card li strong{color:#fff;}
+  .bloco{background:#0f182c;border:1px solid var(--border);border-left:4px solid var(--primary);
+    border-radius:10px;padding:14px 16px;margin:10px 0;}
+  .bloco.oque{border-left-color:var(--primary);}
+  .bloco.porque{border-left-color:var(--accent);}
+  .bloco.exemplo{border-left-color:var(--ok);}
+  .bloco.ds{border-left-color:#8b5cf6;}
+  .bloco .tag{font-size:.68rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;
+    display:block;margin-bottom:6px;}
+  .bloco.oque .tag{color:var(--primary);}
+  .bloco.porque .tag{color:var(--accent);}
+  .bloco.exemplo .tag{color:var(--ok);}
+  .bloco.ds .tag{color:#c4b5fd;}
+  .bloco p,.bloco ul{font-size:.86rem;color:var(--text-muted);margin-bottom:4px;}
+  .bloco p:last-child,.bloco ul:last-child{margin-bottom:0;}
+  .bloco strong{color:#fff;}
+  .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0;}
+  .mini{background:#0f182c;border:1px solid var(--border);border-radius:8px;padding:10px 12px;}
+  .mini strong{font-size:.84rem;color:#fff;display:block;margin-bottom:2px;}
+  .mini small{font-size:.76rem;color:var(--text-muted);line-height:1.4;display:block;}
+  .mini.ds{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.4);}
+  .callout{background:rgba(59,130,246,.1);border-left:4px solid var(--primary);
+    border-radius:8px;padding:10px 14px;font-size:.84rem;color:#dbeafe;
+    line-height:1.6;margin:10px 0;}
+  .callout strong{color:#fff;}
+  .callout.aviso{background:rgba(245,158,11,.12);border-left-color:var(--accent);color:#fde68a;}
+  .callout.aviso strong{color:#fff;}
+  .callout.ds{background:rgba(139,92,246,.14);border-left-color:#8b5cf6;color:#e9d5ff;}
+  .callout.ds strong{color:#fff;}
+  .links-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .link-lab{display:inline-flex;align-items:center;gap:6px;background:rgba(16,185,129,.12);
+    border:1px solid var(--ok);color:#d1fae5;padding:6px 14px;border-radius:20px;
+    font-size:.78rem;font-weight:800;text-decoration:none;transition:var(--trans);}
+  .link-lab:hover{background:rgba(16,185,129,.25);color:#fff;}
+  .link-proto{display:inline-flex;align-items:center;gap:6px;background:rgba(13,148,136,.18);
+    border:1px solid var(--teal);color:#cffafe;padding:6px 14px;border-radius:20px;
+    font-size:.78rem;font-weight:800;text-decoration:none;transition:var(--trans);}
+  .link-proto:hover{background:rgba(13,148,136,.32);color:#fff;}
+  .link-gloss{display:inline-flex;align-items:center;gap:6px;background:rgba(139,92,246,.16);
+    border:1px solid #8b5cf6;color:#ede9fe;padding:6px 14px;border-radius:20px;
+    font-size:.78rem;font-weight:800;text-decoration:none;transition:var(--trans);}
+  .link-gloss:hover{background:rgba(139,92,246,.32);color:#fff;}
+  .tabela-conceitos{width:100%;border-collapse:collapse;margin-top:8px;background:#0f182c;border-radius:8px;overflow:hidden;font-size:.84rem;}
+  .tabela-conceitos th{background:#1e40af;color:#fff;padding:8px 10px;text-align:left;font-size:.76rem;text-transform:uppercase;letter-spacing:.4px;}
+  .tabela-conceitos td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--text-muted);vertical-align:top;}
+  .tabela-conceitos tr:last-child td{border-bottom:none;}
+  .tabela-conceitos td:first-child{font-weight:800;color:#fff;width:32%;}
+  .tabela-conceitos td:nth-child(2){color:#bfdbfe;}
+  .tabela-conceitos td:nth-child(3){color:#c4b5fd;font-size:.78rem;}
+  .timeline{display:flex;flex-direction:column;gap:0;margin:10px 0;}
+  .timeline-item{display:flex;gap:14px;position:relative;padding:8px 0;}
+  .timeline-item::before{content:'';position:absolute;left:17px;top:32px;bottom:-4px;width:2px;background:var(--border);}
+  .timeline-item:last-child::before{display:none;}
+  .timeline-num{background:var(--primary-dark);color:#fff;width:36px;height:36px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;flex-shrink:0;position:relative;z-index:1;}
+  .timeline-conteudo{flex:1;padding-bottom:8px;}
+  .timeline-conteudo strong{color:#fff;font-size:.92rem;display:block;margin-bottom:2px;}
+  .timeline-conteudo small{color:var(--text-muted);font-size:.82rem;line-height:1.5;display:block;}
+  .timeline-tempo{font-size:.68rem;background:rgba(245,158,11,.18);color:#fde68a;
+    padding:2px 10px;border-radius:12px;font-weight:800;display:inline-block;margin-top:4px;}
+  .footer-card{background:var(--surface);border-radius:var(--radius);padding:20px;
+    margin-top:20px;text-align:center;border:2px solid var(--border);}
+  .footer-card h4{font-size:.9rem;color:#fff;margin-bottom:8px;}
+  .footer-card p{font-size:.82rem;color:var(--text-muted);margin-bottom:12px;}
+  .footer-acoes{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .footer-card a{display:inline-flex;align-items:center;gap:8px;background:#0f182c;
+    border:1px solid var(--primary);padding:10px 18px;border-radius:10px;
+    color:var(--text);text-decoration:none;font-size:.84rem;font-weight:700;transition:var(--trans);}
+  .footer-card a:hover{background:#0c1a3d;border-color:#3b82f6;}
+  .footer-card a.sec{border-color:var(--ok);}
+  .footer-card a.sec:hover{background:#0d1e1b;border-color:#34d399;}
+  .footer-card a.ter{border-color:var(--teal);color:#cffafe;}
+  .footer-card a.ter:hover{background:#0d1e1b;border-color:#5eead4;}
+  .footer-card a.qua{border-color:#8b5cf6;color:#ede9fe;}
+  .footer-card a.qua:hover{background:#0c1a3d;border-color:#a78bfa;}
+  @media (max-width:600px){
+    .card{padding:16px 14px;}
+    .card h2{font-size:1rem;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="header">
+    <h1>📚 Tema <span>10</span> • Marketing Digital para DS</h1>
+    <p>Guia rápido. Cada aba entrega o essencial: o que é, por que importa, o exemplo aplicado e onde entra o desenvolvedor.</p>
+    <div class="aviso">⏱️ Aula única de 3h30 (6 blocos) • Base: apostila oficial Proz + adaptação para Desenvolvimento de Sistemas • Depois, pratique nos Labs, no Protótipo e no Desafio.</div>
+  </header>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-aba="aba-blocos">📅 1. Blocos da aula (3h30)</button>
+    <button class="tab-btn" data-aba="aba-conceitos">🔑 2. Os 8 Conceitos-base</button>
+    <button class="tab-btn" data-aba="aba-redes">📱 3. Redes Sociais</button>
+    <button class="tab-btn" data-aba="aba-dados">📊 4. Dados e Métricas</button>
+    <button class="tab-btn" data-aba="aba-ecommerce">🛒 5. E-commerce e UX</button>
+    <button class="tab-btn" data-aba="aba-seo">🔍 6. SEO Técnico</button>
+    <button class="tab-btn" data-aba="aba-automacao">⚙️ 7. Automação e CRM</button>
+    <button class="tab-btn" data-aba="aba-ia">🤖 8. IA no Marketing</button>
+    <button class="tab-btn" data-aba="aba-programatica">🛰️ 9. Mídia Programática</button>
+  </nav>
+
+  <!-- ABA 1 — BLOCOS DA AULA -->
+  <div id="aba-blocos" class="tab-content active">
+    <section class="card">
+      <h2>📅 Blocos da aula única (3h30) — projeto de campanha digital</h2>
+      <div class="bloco oque">
+        <span class="tag">Como o material foi montado</span>
+        <p>Este material transforma Marketing Digital em <strong>contexto para aprender tecnologia</strong> — não em disciplina de publicidade. A aula tem 3h30 e percorre 6 blocos: em cada bloco o aluno constrói uma parte da campanha digital, e o conceito de marketing aparece como motor do problema de programação.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Os 6 blocos + tempo</span>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-num">1</div>
+            <div class="timeline-conteudo">
+              <strong>Introdução ao Marketing Digital + Privacidade/LGPD</strong>
+              <small>Analisar campanhas conhecidas (o que o aluno já vê no Instagram, no TikTok). Discutir quem coleta dados, como e para quê.</small>
+              <span class="timeline-tempo">⏱️ 40 min</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">2</div>
+            <div class="timeline-conteudo">
+              <strong>Público-alvo e persona</strong>
+              <small>Definir quem queremos alcançar: idade, interesses, dores, hábitos, plataformas. Criar a persona do projeto.</small>
+              <span class="timeline-tempo">⏱️ 30 min</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">3</div>
+            <div class="timeline-conteudo">
+              <strong>Redes sociais e conteúdo</strong>
+              <small>Escolher o canal certo (Instagram, TikTok ou YouTube). Diferenciar conteúdo orgânico e anúncio pago. Criar a publicação.</small>
+              <span class="timeline-tempo">⏱️ 30 min</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">4</div>
+            <div class="timeline-conteudo">
+              <strong>Landing pages e conversão</strong>
+              <small>Desenvolver a página em HTML e CSS. Aplicar SEO on-page (título, descrição, H1). Construir o CTA.</small>
+              <span class="timeline-tempo">⏱️ 40 min</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">5</div>
+            <div class="timeline-conteudo">
+              <strong>Formulários e automação</strong>
+              <small>Programar captação em JavaScript. Gravar interessados no localStorage. Simular um envio de e-mail/CRM.</small>
+              <span class="timeline-tempo">⏱️ 30 min</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">6</div>
+            <div class="timeline-conteudo">
+              <strong>Métricas e indicadores</strong>
+              <small>Calcular alcance, engajamento, conversão. Interpretar indicadores. Comparar real vs. meta da campanha.</small>
+              <span class="timeline-tempo">⏱️ 40 min</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-num">+</div>
+            <div class="timeline-conteudo">
+              <strong>Aprofundamento — Mídia Programática</strong>
+              <small>"Quando algoritmos decidem quais anúncios você vê." A ponte entre marketing e arquitetura de sistemas: DSP, SSP, Ad Exchange, RTB. Laboratório dedicado.</small>
+              <span class="timeline-tempo">⏱️ opcional • 30-45 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="callout ds">
+        <strong>Fio condutor da aula:</strong> "Marketing Digital não é apenas publicar nas redes sociais. Por trás de uma campanha existem sistemas, algoritmos, bancos de dados, interfaces, integrações, automações e análise de informações. O profissional de DS ajuda a construir toda essa estrutura tecnológica."
+      </div>
+      <div class="callout aviso">
+        <strong>Projeto prático — "Crie uma campanha digital!":</strong> uma pequena empresa quer lançar um produto para jovens e precisa conquistar seus primeiros clientes. O aluno executa 8 etapas: marca e produto → público-alvo → identidade visual → publicação no Instagram → landing page em HTML/CSS → formulário em JS → gravação em localStorage → indicadores fictícios.
+      </div>
+      <div class="links-row">
+        <a href="labs-ds.html#lab01" class="link-lab">🧪 Lab 01 (Gerador de Persona)</a>
+        <a href="labs-ds.html#lab05" class="link-lab">🧪 Lab 05 (Landing Page)</a>
+        <a href="labs-ds.html#lab07" class="link-lab">🧪 Lab 07 (Mídia Programática)</a>
+        <a href="prototipo-campanha.html" target="_blank" rel="noopener" class="link-proto">🧪 Protótipo de campanha (aula prática)</a>
+        <a href="glossario.html" target="_blank" rel="noopener" class="link-gloss">📖 Glossário didático</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 2 — CONCEITOS-BASE -->
+  <div id="aba-conceitos" class="tab-content">
+    <section class="card">
+      <h2>🔑 Os 8 conceitos que não dá para não ensinar</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Oito termos que aparecem em toda campanha digital. Cada um é traduzido para iniciante e mapeado para uma peça tecnológica — para o aluno de DS saber <em>onde</em> ele entra.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Conceito → explicação → onde aparece em DS</span>
+        <table class="tabela-conceitos">
+          <thead>
+            <tr><th>Conceito</th><th>Explicação para iniciante</th><th>Onde entra a tecnologia (DS)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Persona</td>
+              <td>Quem queremos alcançar?</td>
+              <td>Perfil de usuário no CRM, dados no formulário, tags de segmentação</td>
+            </tr>
+            <tr>
+              <td>Público-alvo</td>
+              <td>Para quem vendemos?</td>
+              <td>Segmentação por idade, interesse, localização, dispositivo (API de segmentação)</td>
+            </tr>
+            <tr>
+              <td>Engajamento</td>
+              <td>As pessoas interagem?</td>
+              <td>Eventos (clique, curtida, compartilhamento) → analytics e dashboard</td>
+            </tr>
+            <tr>
+              <td>Alcance</td>
+              <td>Quantas pessoas visualizaram?</td>
+              <td>Contagem de impressões, log de evento, métrica de servidor</td>
+            </tr>
+            <tr>
+              <td>Conversão</td>
+              <td>Quantas realizaram a ação desejada?</td>
+              <td>Fluxo transacional (compra, cadastro), validação, integração com gateway</td>
+            </tr>
+            <tr>
+              <td>CTA (Call to Action)</td>
+              <td>Qual ação queremos que o visitante execute?</td>
+              <td>Botão, link, formulário, evento onclick, acessibilidade</td>
+            </tr>
+            <tr>
+              <td>SEO</td>
+              <td>Como ser encontrado no Google?</td>
+              <td>HTML semântico, título, descrição, headings, sitemap, dados estruturados</td>
+            </tr>
+            <tr>
+              <td>Funil de vendas</td>
+              <td>Como alguém passa de visitante a cliente?</td>
+              <td>Fluxo de estados, automação por gatilho, e-mail/CRM, tracking</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>Por que ancorar assim:</strong> o aluno de DS percebe que "engajamento" não é palavra de publicitário — é uma contagem de eventos no backend, e que "funil" é um fluxo de estados num sistema, não um desenho colorido.
+      </div>
+      <div class="links-row">
+        <a href="labs-ds.html#lab01" class="link-lab">🧪 Lab 01 (Persona)</a>
+        <a href="labs-ds.html#lab06" class="link-lab">🧪 Lab 06 (Funil)</a>
+        <a href="prototipo-campanha.html" target="_blank" rel="noopener" class="link-proto">🧪 Protótipo — conta aberta dos indicadores</a>
+        <a href="glossario.html#letra-c" target="_blank" rel="noopener" class="link-gloss">📖 Conceitos no glossário</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 3 — REDES SOCIAIS -->
+  <div id="aba-redes" class="tab-content">
+    <section class="card">
+      <h2>📱 Marketing nas redes sociais</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Uso de plataformas sociais — <strong>Instagram, TikTok e YouTube</strong> — para construir audiência, divulgar produtos e gerar engajamento. Cada plataforma tem linguagem, formato e algoritmo próprios; escolher canal é decisão estratégica.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Como marcas conquistam seguidores</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>📱 Instagram</strong><small>Reels, carrossel, Stories. Foco em estética, frequência e engajamento nos primeiros minutos.</small></div>
+          <div class="mini"><strong>🎵 TikTok</strong><small>Vídeo curto, som em alta, formato nativo. Algoritmo favorece retenção inicial.</small></div>
+          <div class="mini"><strong>▶️ YouTube</strong><small>Vídeo longo ou Shorts. SEO interno (título, descrição, thumbnail) pesa muito.</small></div>
+          <div class="mini"><strong>🧲 Conteúdo orgânico</strong><small>Cresce pelo algoritmo, não por pagamento. Requer consistência e identidade visual.</small></div>
+          <div class="mini"><strong>💸 Anúncio pago</strong><small>Impulsiona alcance e garante entrega em segmento específico. Precisa de métrica dali para frente.</small></div>
+          <div class="mini"><strong>⭐ Influenciadores</strong><small>Credibilidade emprestada. Escolha por afinidade de público, não por número de seguidores.</small></div>
+        </div>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Um curso técnico inicia uma série no TikTok: "1 dica de programação por dia". O vídeo orgânico gera alcance; o vídeo que "estourou" é transformado em anúncio pago para a mesma faixa etária. A partir daí, o resultado é medido (cliques, salvamentos, inscrições via link na bio).</p>
+      </div>
+      <div class="callout ds">
+        <strong>Onde entra o desenvolvedor:</strong> as plataformas são sistemas. A API de Graph do Instagram, a API do YouTube e a API do TikTok existem para que o programador leia métricas, agende publicações, receba webhooks de eventos (comentário, menção) e monte dashboards próprios. O algoritmo é a "regra de negócio" do veículo.
+      </div>
+      <div class="callout aviso">
+        <strong>Ponto ético a discutir com a turma:</strong> publicidade enganosa, uso indevido de imagem, compra de seguidores, inflação artificial de métricas. Publicidade responsável faz parte do ensino de marketing digital.
+      </div>
+      <div class="links-row">
+        <a href="labs-ds.html#lab02" class="link-lab">🧪 Lab 02 (Gerador de Post)</a>
+        <a href="labs-ds.html#lab03" class="link-lab">🧪 Lab 03 (Dashboard de Métricas)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 4 — DADOS E MÉTRICAS -->
+  <div id="aba-dados" class="tab-content">
+    <section class="card">
+      <h2>📊 Marketing orientado por dados</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Usar <strong>dados coletados</strong> para entender comportamento do consumidor, medir resultado de campanha e decidir onde investir o próximo esforço. Métricas comuns: <strong>visualizações, curtidas, compartilhamentos, taxa de conversão, perfil do consumidor</strong>.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Fórmulas-base (as mesmas que caem em prova e em entrevista)</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>👁️ Alcance</strong><small>Número de pessoas distintas que visualizaram o conteúdo.</small></div>
+          <div class="mini"><strong>❤️ Taxa de engajamento</strong><small>(Curtidas + comentários + compartilhamentos) ÷ alcance × 100.</small></div>
+          <div class="mini"><strong>👆 CTR (taxa de cliques)</strong><small>Cliques ÷ impressões × 100.</small></div>
+          <div class="mini"><strong>🛒 Taxa de conversão</strong><small>Conversões ÷ cliques × 100 (ou ÷ visitantes).</small></div>
+          <div class="mini"><strong>💰 CPC</strong><small>Investimento ÷ cliques.</small></div>
+          <div class="mini"><strong>💵 CPA</strong><small>Investimento ÷ conversões.</small></div>
+          <div class="mini"><strong>📈 ROAS</strong><small>Receita ÷ investimento (quantos reais retornam por real investido).</small></div>
+          <div class="mini"><strong>👥 Perfil do consumidor</strong><small>Idade, gênero declarado ou inferido, região, dispositivo, horário.</small></div>
+        </div>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Post com 10.000 impressões, 300 cliques, 40 conversões e R$ 600 investidos: CTR = 3%; conversão = 13,3%; CPC = R$ 2,00; CPA = R$ 15,00. Os números só servem se comparados a uma <strong>meta</strong> (ex.: CPL abaixo de R$ 15) e a um <strong>período anterior</strong> — sem comparação, o número é ornamento.</p>
+      </div>
+      <div class="callout ds">
+        <strong>Onde entra o desenvolvedor:</strong> coleta de eventos (analytics), modelagem do banco (tabela de cliques, de conversões, de usuários), APIs de leitura de métricas, dashboards (Chart.js, D3, ECharts), integração com Google Analytics e Meta Pixel. <strong>Métrica é dado; dado é software.</strong>
+      </div>
+      <div class="links-row">
+        <a href="labs-ds.html#lab03" class="link-lab">🧪 Lab 03 (Dashboard de Indicadores)</a>
+        <a href="prototipo-campanha.html" target="_blank" rel="noopener" class="link-proto">🧪 Protótipo — Real × Meta</a>
+        <a href="glossario.html#letra-m" target="_blank" rel="noopener" class="link-gloss">📖 Métricas no glossário</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 5 — E-COMMERCE E UX -->
+  <div id="aba-ecommerce" class="tab-content">
+    <section class="card">
+      <h2>🛒 Comércio eletrônico e experiência do usuário</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Compra e venda online, com foco em <strong>lojas virtuais, catálogos de produtos, carrinho de compras e jornada do consumidor</strong>. Abrange desde a decisão de compra até a entrega, passando por cada tela, botão e mensagem.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Jornada do consumidor</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>👀 Consciência</strong><small>Descobriu que tem um problema. Vê um anúncio, um post, um vídeo.</small></div>
+          <div class="mini"><strong>🤔 Consideração</strong><small>Compara opções. Lê avaliação, compara preço, pergunta.</small></div>
+          <div class="mini"><strong>🛒 Decisão</strong><small>Escolhe produto. Chega ao carrinho, escolhe meio de pagamento.</small></div>
+          <div class="mini"><strong>📦 Pós-compra</strong><small>Rastreia pedido, recebe, avalia, indica ou reclama.</small></div>
+        </div>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">UX e interface de vendas</span>
+        <ul>
+          <li>Botão de compra visível sem rolar a página.</li>
+          <li>Checkout em poucos passos, com o mínimo de campos.</li>
+          <li>Preço total (frete incluso) claro antes da confirmação.</li>
+          <li>Mensagens de erro que dizem o que fazer, não apenas "inválido".</li>
+          <li>Acessibilidade: contraste, foco visível, texto alternativo em imagens de produto.</li>
+        </ul>
+      </div>
+      <div class="callout ds">
+        <strong>Onde entra o desenvolvedor:</strong> catálogo (CRUD de produto, filtros, busca), carrinho (estado no frontend e persistência no backend), checkout (validação, integração com meio de pagamento, nota fiscal), pós-venda (rastreio, e-mail). <strong>UX é design de sistema, não só de tela</strong>: cada microcopy é regra de negócio codificada.
+      </div>
+      <div class="callout aviso">
+        <strong>Ponto ético:</strong> padrões escuros (dark patterns) — pressão de tempo falsa, esconder o custo total, dificultar cancelamento — são antiéticos e, no Brasil, podem ser considerados prática abusiva. Boa UX é honesta.
+      </div>
+      <div class="links-row">
+        <a href="labs-ds.html#lab05" class="link-lab">🧪 Lab 05 (Landing Page com formulário)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 6 — SEO -->
+  <div id="aba-seo" class="tab-content">
+    <section class="card">
+      <h2>🔍 SEO e mecanismos de busca</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>SEO (Search Engine Optimization) é o conjunto de técnicas para <strong>aparecer melhor nos resultados de busca</strong>, especialmente no Google. Como o Google encontra páginas: rastreia (crawler), indexa, ranqueia. SEO trabalha nas três fases.</p>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Checklist de SEO on-page</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>&lt;title&gt;</strong><small>Título único, com a palavra-chave, 50–60 caracteres.</small></div>
+          <div class="mini"><strong>&lt;meta description&gt;</strong><small>Resumo persuasivo, 140–160 caracteres, com a palavra-chave.</small></div>
+          <div class="mini"><strong>&lt;h1&gt;</strong><small>Um único H1 por página, com a palavra-chave principal.</small></div>
+          <div class="mini"><strong>Estrutura semântica</strong><small>header, nav, main, article, footer — HTML semântico ajuda a leitura.</small></div>
+          <div class="mini"><strong>Palavras-chave</strong><small>Escolha de intenção informacional × transacional.</small></div>
+          <div class="mini"><strong>URL amigável</strong><small>Endereço curto, com palavras separadas por hífen.</small></div>
+          <div class="mini"><strong>Imagens</strong><small>Alt text descritivo, formato leve, nome do arquivo claro.</small></div>
+          <div class="mini"><strong>Velocidade</strong><small>Core Web Vitals; imagens comprimidas, menos requisição.</small></div>
+          <div class="mini"><strong>Links internos</strong><small>Página conecta com outras relevantes do mesmo site.</small></div>
+          <div class="mini"><strong>Dados estruturados</strong><small>Schema.org (JSON-LD), sitemap.xml, robots.txt.</small></div>
+        </div>
+      </div>
+      <div class="callout ds">
+        <strong>Onde entra o desenvolvedor:</strong> SEO on-page é <strong>HTML/CSS/JS de qualidade</strong> — título, meta, headings, alt, performance, semântica. SEO técnico envolve robots, sitemap, dados estruturados, renderização client-side (o Google renderiza JavaScript, mas é mais lento e mais caro), canônico, idioma, mobile-first. Um site bem feito para o usuário está, por construção, mais perto de ser bem indexado.
+      </div>
+      <div class="callout aviso">
+        <strong>Armadilhas comuns:</strong> keyword stuffing (texto cheio de palavra-chave sem sentido), textos escondidos com CSS, comprar links em massa. Algoritmo moderno penaliza essas práticas, e o aluno precisa saber que "SEO honesto" é o que funciona a longo prazo.
+      </div>
+      <div class="links-row">
+        <a href="labs-ds.html#lab04" class="link-lab">🧪 Lab 04 (Verificador de SEO on-page)</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 7 — AUTOMAÇÃO E CRM -->
+  <div id="aba-automacao" class="tab-content">
+    <section class="card">
+      <h2>⚙️ Automação e relacionamento com o cliente</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>O uso de <strong>e-mail marketing, formulários de cadastro, mensagens automatizadas e CRM</strong> para captar, nutrir e relacionar-se com o público sem depender de ação manual a cada etapa do funil.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Principais peças</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>📝 Formulário de cadastro</strong><small>Primeira captura de dados consentida. Faça curto.</small></div>
+          <div class="mini"><strong>✉️ E-mail marketing</strong><small>Base própria, comunica direto, não depende de algoritmo de rede.</small></div>
+          <div class="mini"><strong>🤖 Mensagem automatizada</strong><small>Boas-vindas, carrinho abandonado, aniversário, lembrete de retorno.</small></div>
+          <div class="mini"><strong>👥 CRM</strong><small>Base organizada por etapa do funil: lead, qualificado, cliente, inativo.</small></div>
+          <div class="mini"><strong>🔗 Integração</strong><small>Formulário → banco → automação → e-mail/WhatsApp.</small></div>
+        </div>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido — fluxo de automação</span>
+        <p>Visitante preenche o formulário → sistema grava o lead → dispara e-mail de boas-vindas em 5 min → 1 dia depois, envia o conteúdo 1 → 3 dias depois, oferece o produto. Cada passo é gatilho (trigger) + condição + ação — exatamente o tipo de regra que o aluno escreve em JavaScript no lab.</p>
+      </div>
+      <div class="callout ds">
+        <strong>Onde entra o desenvolvedor:</strong> formulário é HTML + validação JS; "gravar interessados" é chamada de API ou `localStorage` em ambiente de estudo; automação é <em>workflow</em> de e-mail (SendGrid, SES, Mailchimp via API); CRM é banco de dados com tabelas de usuário, estágio, histórico. A maior parte da automação é <strong>software</strong> — e por isso é território natural do aluno de DS.
+      </div>
+      <div class="callout aviso">
+        <strong>Ponto ético e legal:</strong> LGPD exige consentimento explícito, finalidade declarada e opção de descadastro. "Comprar lista de e-mails" é prática ilegal e destrói reputação de domínio. O aluno precisa aprender isso desde já, porque vai codificar esse fluxo.
+      </div>
+      <div class="links-row">
+        <a href="labs-ds.html#lab05" class="link-lab">🧪 Lab 05 (Formulário + localStorage)</a>
+        <a href="labs-ds.html#lab06" class="link-lab">🧪 Lab 06 (Funil)</a>
+        <a href="prototipo-campanha.html" target="_blank" rel="noopener" class="link-proto">🧪 Protótipo — Formulário + automação</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 8 — IA -->
+  <div id="aba-ia" class="tab-content">
+    <section class="card">
+      <h2>🤖 Inteligência Artificial no Marketing</h2>
+      <div class="bloco oque">
+        <span class="tag">O que é</span>
+        <p>Aplicação de IA para <strong>criar conteúdo (texto, imagem, vídeo), personalizar campanhas e analisar comportamento do público e tendências</strong>. O aluno de DS sai daqui entendendo que IA em marketing é <em>software aplicado a decisão</em>.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Onde a IA aparece no dia a dia</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>✍️ Geração de texto</strong><small>Legenda de post, descrição de produto, e-mail, título de página.</small></div>
+          <div class="mini"><strong>🎨 Geração de imagem</strong><small>Criativos, ilustrações, banner, mockup.</small></div>
+          <div class="mini"><strong>🎬 Geração de vídeo</strong><small>Vinheta, vídeo curto, explicação animada.</small></div>
+          <div class="mini"><strong>🎯 Personalização</strong><small>Recomendação de produto, oferta por etapa do funil, segmentação.</small></div>
+          <div class="mini"><strong>📊 Análise de público</strong><small>Identificar padrão em dados de comportamento e prever tendência.</small></div>
+          <div class="mini"><strong>🔊 Voz e áudio</strong><small>Narração, transcrição, dublagem — reduzem barreira de idioma e acessibilidade.</small></div>
+        </div>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Exemplo rápido</span>
+        <p>Uma loja pequena usa IA para gerar variações de três anúncios em uma hora, testa cada um com público pequeno e escala o vencedor. Sem IA, o mesmo teste levaria dias e custaria mais caro — a diferença de produtividade é o que está em jogo, não o "substituto do publicitário".</p>
+      </div>
+      <div class="callout ds">
+        <strong>Onde entra o desenvolvedor:</strong> IA generativa é <strong>API</strong> — o programador consome modelos (texto, imagem, áudio) via chamada, integra ao sistema, guarda o resultado, versiona, mede custo. Recomendação é algoritmo de classificação; personalização é sistema de segmentação; análise de tendência é série temporal. A "IA do marketing" é, no fundo, <em>software aplicado</em>.
+      </div>
+      <div class="callout aviso">
+        <strong>Cuidados éticos e legais:</strong> imagens geradas podem violar direito de imagem; textos gerados podem conter erro factual; decisão automatizada exige explicabilidade; conteúdo gerado por IA deve ser identificado quando a plataforma exigir. LGPD vale também para dados usados em treinamento.
+      </div>
+    </section>
+  </div>
+
+  <!-- ABA 9 — MÍDIA PROGRAMÁTICA -->
+  <div id="aba-programatica" class="tab-content">
+    <section class="card">
+      <h2>🛰️ Mídia Programática — quando algoritmos decidem quais anúncios você vê</h2>
+      <div class="bloco oque">
+        <span class="tag">Provocação inicial</span>
+        <p><strong>"Você já pesquisou um tênis na internet e, depois disso, começou a encontrar anúncios daquele tênis em vários outros sites?"</strong> Isso não depende de alguém escolher manualmente onde colocar o anúncio: existe uma infraestrutura tecnológica trabalhando nos bastidores em frações de segundo.</p>
+      </div>
+      <div class="bloco porque">
+        <span class="tag">Conceitos (explicação simplificada)</span>
+        <table class="tabela-conceitos">
+          <thead>
+            <tr><th>Conceito</th><th>Explicação simplificada</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mídia Programática</td><td>Compra automatizada de espaços publicitários.</td></tr>
+            <tr><td>DSP</td><td>Plataforma usada pelo anunciante para comprar anúncios.</td></tr>
+            <tr><td>SSP</td><td>Plataforma usada pelo veículo para disponibilizar espaços publicitários.</td></tr>
+            <tr><td>Ad Exchange</td><td>Ambiente que conecta compradores e vendedores de anúncios.</td></tr>
+            <tr><td>RTB</td><td>Leilão automatizado de espaços publicitários em tempo real.</td></tr>
+            <tr><td>Impressão</td><td>Exibição de um anúncio.</td></tr>
+            <tr><td>CTR</td><td>Percentual de pessoas que clicaram no anúncio.</td></tr>
+            <tr><td>CPC</td><td>Custo por clique.</td></tr>
+            <tr><td>CPM</td><td>Custo por mil impressões.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bloco exemplo">
+        <span class="tag">Arquitetura em 6 passos (versão didática)</span>
+        <div class="mini-grid">
+          <div class="mini"><strong>1. Acesso</strong><small>Pessoa abre o site ou app.</small></div>
+          <div class="mini"><strong>2. Inventário</strong><small>Espaço publicitário fica disponível.</small></div>
+          <div class="mini"><strong>3. Oportunidade</strong><small>SSP comunica o Ad Exchange.</small></div>
+          <div class="mini"><strong>4. Leilão</strong><small>Anunciantes (via DSP) dão lances em tempo real (RTB).</small></div>
+          <div class="mini"><strong>5. Vencedor</strong><small>Anúncio do maior lance (ou melhor pontuação) é selecionado.</small></div>
+          <div class="mini"><strong>6. Exibição</strong><small>O anúncio aparece na tela.</small></div>
+        </div>
+        <p style="margin-top:8px;font-size:.82rem;color:var(--text-muted);">Tudo isso acontece de maneira automatizada, geralmente em frações de segundo (o padrão típico da indústria gira em torno de 100 ms, ainda que o número exato não seja uma constante universal).</p>
+      </div>
+      <div class="callout ds">
+        <strong>Onde entra o desenvolvedor:</strong> DSP, SSP e Ad Exchange são sistemas distribuídos com APIs de leilão (OpenRTB), cache, filas, banco de dados de segmentos, motores de pontuação e telemetria. A maior parte do trabalho real é <strong>backend</strong>: receber requisição, entender o usuário (com consentimento), consultar regras, responder em milissegundos. Programação de verdade.
+      </div>
+      <div class="callout aviso">
+        <strong>Ponto importante de privacidade:</strong> personalização publicitária não significa que "alguém está acompanhando individualmente cada usuário". Existem diferentes mecanismos de segmentação — cookies, identificadores, listas agregadas — e cada um tem regra própria. <strong>LGPD e privacidade precisam fazer parte da discussão</strong>, porque o desenvolvedor vai codificar esse fluxo. O leilão, no simulador do lab, é didático; não reproduz um leilão RTB real.
+      </div>
+      <div class="links-row">
+        <a href="labs-ds.html#lab07" class="link-lab">🧪 Lab 07 (Simulador de Leilão de Mídia Programática)</a>
+        <a href="glossario.html#letra-r" target="_blank" rel="noopener" class="link-gloss">📖 RTB no glossário</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="footer-card">
+    <h4>🚀 Pronto para praticar e testar?</h4>
+    <p>Você já viu o essencial do Tema 10 aplicado a DS. Agora faça os laboratórios interativos, veja as contas abertas no protótipo ou avance para o desafio de 20 questões.</p>
+    <div class="footer-acoes">
+      <a href="labs-ds.html" target="_blank" rel="noopener" class="sec">💻 Abrir Laboratórios</a>
+      <a href="prototipo-campanha.html" target="_blank" rel="noopener" class="ter">🧪 Protótipo de campanha</a>
+      <a href="glossario.html" target="_blank" rel="noopener" class="qua">📖 Glossário</a>
+      <a href="desafio-ds.html" target="_blank" rel="noopener">🎮 Abrir Desafio (20 Questões)</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function ativarAba(id){
+  var btn = document.querySelector('.tab-btn[data-aba="' + id + '"]');
+  var alvo = document.getElementById(id);
+  if(!btn || !alvo) return false;
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+  btn.classList.add('active');
+  alvo.classList.add('active');
+  return true;
+}
+
+function navegarAba(id, atualizarHash){
+  if(!ativarAba(id)) return;
+  if(atualizarHash && history.pushState){ history.pushState({aba:id}, '', '#' + id); }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){ navegarAba(btn.dataset.aba, true); });
+});
+
+window.addEventListener('popstate', function(e){
+  var id = (e.state && e.state.aba) || (window.location.hash ? window.location.hash.substring(1) : 'aba-blocos');
+  ativarAba(id || 'aba-blocos');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+window.addEventListener('DOMContentLoaded', function(){
+  if(window.location.hash){
+    var id = window.location.hash.substring(1);
+    ativarAba(id);
+    if(history.replaceState){ history.replaceState({aba:id}, '', '#' + id); }
+  } else if(history.replaceState){
+    history.replaceState({aba:'aba-blocos'}, '', '#' + 'aba-blocos');
+  }
+});
+</script>
+</body>
+</html>
